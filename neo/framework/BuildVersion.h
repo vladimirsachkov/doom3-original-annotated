@@ -1,4 +1,4 @@
-/*
+﻿/*
 ===========================================================================
 
 Doom 3 GPL Source Code
@@ -24,5 +24,15 @@ In addition, the Doom 3 Source Code is also subject to certain additional terms.
 If you have questions concerning this license or the applicable additional terms, you may contact in writing id Software LLC, c/o ZeniMax Media Inc., Suite 120, Rockville, Maryland 20850 USA.
 
 ===========================================================================
+*/
+/*
+[EN] Build version information.
+[RU] Информация о версии сборки.
+
+[EN] License notice above is preserved unchanged from the original Doom 3 GPL source.
+[RU] Лицензионное уведомление выше сохранено без изменений из оригинального исходного кода Doom 3 GPL.
+
+[EN] Compile-time build number embedded in the executable.
+[RU] Номер сборки, встраиваемый в исполняемый файл на этапе компиляции.
 */
 const int BUILD_NUMBER = 1304;

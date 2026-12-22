@@ -1,4 +1,4 @@
-/*
+﻿/*
 ===========================================================================
 
 Doom 3 GPL Source Code
@@ -29,9 +29,28 @@ If you have questions concerning this license or the applicable additional terms
 #ifndef __GAMEWINDOW_H__
 #define __GAMEWINDOW_H__
 
+/*
+ * [EN] Placeholder window type ("gamewindow" in GUI files). In this original
+ *      source it is only a stub: it draws nothing and prints a TODO when drawn.
+ * [RU] Заглушка окна (тип "gamewindow" в .gui-файлах). В оригинале это только
+ *      каркас: ничего не рисует и печатает TODO при попытке отрисовки.
+ */
 class idGameWindowProxy : public idWindow {
 public:
+				/*
+				 * [EN] Creates the stub window bound to a device context and GUI.
+				 * [RU] Создаёт окно-заглушку, привязанное к контексту вывода и GUI.
+				 * @param d   [EN] device context used for drawing / [RU] контекст вывода для рисования
+				 * @param gui [EN] owning GUI instance / [RU] владеющий экземпляр интерфейса
+				 */
 				idGameWindowProxy( idDeviceContext *d, idUserInterfaceLocal *gui );
+	/*
+	 * [EN] Draw callback (stub: logs TODO, draws nothing).
+	 * [RU] Обработчик отрисовки (заглушка: пишет TODO, ничего не рисует).
+	 * @param time [EN] current GUI time in ms / [RU] текущее время GUI в мс
+	 * @param x    [EN] horizontal position hint / [RU] подсказка по X
+	 * @param y    [EN] vertical position hint / [RU] подсказка по Y
+	 */
 	void		Draw( int time, float x, float y );
 };
 

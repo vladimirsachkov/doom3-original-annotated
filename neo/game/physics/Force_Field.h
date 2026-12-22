@@ -1,4 +1,4 @@
-/*
+﻿/*
 ===========================================================================
 
 Doom 3 GPL Source Code
@@ -32,63 +32,119 @@ If you have questions concerning this license or the applicable additional terms
 /*
 ===============================================================================
 
-	Force field
+	[EN] Force field: a volume described by a clip model that pushes objects
+	     inside it (uniform wind, explosion, implosion) with optional random
+	     torque. Can be restricted to players or monsters only.
+	[RU] Силовое поле: объём, заданный клип-моделью, который толкает объекты
+	     внутри себя (равномерный поток, взрыв, имплозия) и при необходимости
+	     добавляет случайный вращающий момент. Можно ограничить только
+	     игроками или только монстрами.
 
 ===============================================================================
 */
 
+// [EN] Shape of the force distribution. / [RU] Характер распределения силы.
 enum forceFieldType {
-	FORCEFIELD_UNIFORM,
-	FORCEFIELD_EXPLOSION,
-	FORCEFIELD_IMPLOSION
+	FORCEFIELD_UNIFORM,		// [EN] same force everywhere in the field / [RU] одинаковая сила во всём поле
+	FORCEFIELD_EXPLOSION,	// [EN] pushes away from clip model origin / [RU] толкает от центра клип-модели
+	FORCEFIELD_IMPLOSION	// [EN] pulls towards clip model origin / [RU] тянет к центру клип-модели
 };
 
+// [EN] What happens to bodies inside the field. / [RU] Что делаем с телами внутри поля.
 enum forceFieldApplyType {
-	FORCEFIELD_APPLY_FORCE,
-	FORCEFIELD_APPLY_VELOCITY,
-	FORCEFIELD_APPLY_IMPULSE
+	FORCEFIELD_APPLY_FORCE,		// [EN] apply a continuous force / [RU] прикладываем постоянную силу
+	FORCEFIELD_APPLY_VELOCITY,	// [EN] set body velocity / [RU] задаём скорость тела
+	FORCEFIELD_APPLY_IMPULSE	// [EN] apply an instantaneous impulse / [RU] прикладываем мгновенный импульс
 };
 
+/*
+ * [EN] idForce_Field is an idForce generator registered in the physics force
+ *      list. Evaluate() applies its effect to every physics object touching
+ *      the field volume each physics frame.
+ * [RU] idForce_Field — генератор силы (наследник idForce), регистрируемый в
+ *      списке сил физики. Evaluate() каждый физический кадр воздействует на
+ *      все физические объекты, попадающие в объём поля.
+ */
 class idForce_Field : public idForce {
 
 public:
 	CLASS_PROTOTYPE( idForce_Field );
 
+	/* [EN] Saves configuration (not pointer to clipModel). / [RU] Сохраняет настройки (без указателя на clipModel). */
 	void				Save( idSaveGame *savefile ) const;
+	/* [EN] Restores saved configuration. / [RU] Восстанавливает сохранённые настройки. */
 	void				Restore( idRestoreGame *savefile );
 
-						idForce_Field( void );
+	/* [EN] Creates an inactive force field. / [RU] Создаёт неактивное силовое поле. */
+	idForce_Field( void );
 	virtual				~idForce_Field( void );
-						// uniform constant force
+	/*
+	 * [EN] Uniform constant force in direction of `force` with magnitude |force|.
+	 * [RU] Равномерная постоянная сила по направлению `force` с модулем |force|.
+	 * @param force [EN] force vector (direction * magnitude) / [RU] вектор силы (направление * модуль)
+	 */
 	void				Uniform( const idVec3 &force );
-						// explosion from clip model origin
+	/*
+	 * [EN] Explosion away from the clip model origin.
+	 * [RU] Взрыв: сила направлена от центра клип-модели.
+	 * @param force [EN] strength at field origin / [RU] сила в центре поля
+	 */
 	void				Explosion( float force );
-						// implosion towards clip model origin
+	/*
+	 * [EN] Implosion towards the clip model origin.
+	 * [RU] Имплозия: сила направлена к центру клип-модели.
+	 * @param force [EN] strength at field origin / [RU] сила в центре поля
+	 */
 	void				Implosion( float force );
-						// add random torque
+	/*
+	 * [EN] Enables random torque (spin) added to affected bodies.
+	 * [RU] Включает случайный вращающий момент (раскручивание) для задетых тел.
+	 * @param force [EN] torque strength / [RU] сила вращения
+	 */
 	void				RandomTorque( float force );
-						// should the force field apply a force, velocity or impulse
+	/*
+	 * [EN] Selects how the field affects bodies.
+	 * [RU] Выбирает способ воздействия поля на тела.
+	 * @param type [EN] force/velocity/impulse mode / [RU] режим силы/скорости/импульса
+	 */
 	void				SetApplyType( const forceFieldApplyType type ) { applyType = type; }
-						// make the force field only push players
+	/*
+	 * [EN] Restricts the field to players only.
+	 * [RU] Ограничивает действие поля только игроками.
+	 * @param set [EN] true = only players / [RU] true = только игроки
+	 */
 	void				SetPlayerOnly( bool set ) { playerOnly = set; }
-						// make the force field only push monsters
+	/*
+	 * [EN] Restricts the field to monsters only.
+	 * [RU] Ограничивает действие поля только монстрами.
+	 * @param set [EN] true = only monsters / [RU] true = только монстры
+	 */
 	void				SetMonsterOnly( bool set ) { monsterOnly = set; }
-						// clip model describing the extents of the force field
+	/*
+	 * [EN] Sets the field volume (clip model is owned by the caller).
+	 * [RU] Задаёт объём поля (клип-модель принадлежит вызывающему коду).
+	 * @param clipModel [EN] box/trace model of the field volume / [RU] модель объёма поля
+	 */
 	void				SetClipModel( idClipModel *clipModel );
 
-public: // common force interface
+public: // [EN] common force interface / [RU] общий интерфейс силы
+	/*
+	 * [EN] Applies the field to all physics objects inside the volume once.
+	 * [RU] Один раз применяет поле ко всем физическим объектам внутри объёма.
+	 * @param time [EN] current game time in ms / [RU] текущее игровое время в мс
+	 */
 	virtual void		Evaluate( int time );
 
 private:
-	// force properties
-	forceFieldType		type;
-	forceFieldApplyType	applyType;
-	float				magnitude;
-	idVec3				dir;
-	float				randomTorque;
-	bool				playerOnly;
-	bool				monsterOnly;
-	idClipModel *		clipModel;
+	// [EN] Force properties / [RU] Параметры поля
+	forceFieldType		type;			// [EN] uniform/explosion/implosion / [RU] равномерное/взрыв/имплозия
+	forceFieldApplyType	applyType;		// [EN] force/velocity/impulse / [RU] сила/скорость/импульс
+	float				magnitude;		// [EN] field strength / [RU] сила поля
+	idVec3				dir;			// [EN] direction for uniform mode / [RU] направление для равномерного режима
+	float				randomTorque;	// [EN] extra random spin strength / [RU] сила случайного вращения
+	bool				playerOnly;		// [EN] affect only players / [RU] воздействовать только на игроков
+	bool				monsterOnly;	// [EN] affect only monsters / [RU] воздействовать только на монстров
+	idClipModel *		clipModel;		// [EN] non-owned volume descriptor / [RU] описание объёма (не владеет им)
 };
 
 #endif /* !__FORCE_FIELD_H__ */

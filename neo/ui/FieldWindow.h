@@ -1,4 +1,4 @@
-/*
+﻿/*
 ===========================================================================
 
 Doom 3 GPL Source Code
@@ -30,25 +30,61 @@ If you have questions concerning this license or the applicable additional terms
 
 #include "Window.h"
 
-
+/*
+ * [EN] Text input field window: shows editable text, scrolls it horizontally
+ *      when it does not fit and draws an optional caret at cursorPos.
+ * [RU] Окно поля ввода: показывает редактируемый текст, прокручивает его по
+ *      горизонтали, если он не помещается, и рисует курсор в позиции cursorPos.
+ */
 class idFieldWindow : public idWindow {
 public:
+	/*
+	 * [EN] Constructor without an explicit device context (inherits one from idWindow(gui)).
+	 * [RU] Конструктор без явного контекста вывода (берётся из idWindow(gui)).
+	 * @param gui [EN] owning GUI instance / [RU] владеющий экземпляр интерфейса
+	 */
 	idFieldWindow(idUserInterfaceLocal *gui);
+	/*
+	 * [EN] Constructor with explicit device context and GUI.
+	 * [RU] Конструктор с явным контекстом вывода и GUI.
+	 * @param d   [EN] device context used for text drawing/measuring / [RU] контекст вывода для рисования/измерения текста
+	 * @param gui [EN] owning GUI instance / [RU] владеющий экземпляр интерфейса
+	 */
 	idFieldWindow(idDeviceContext *d, idUserInterfaceLocal *gui);
 	virtual ~idFieldWindow();
 
+	/*
+	 * [EN] Draws the visible part of the text (and caret if focused/shown).
+	 * [RU] Рисует видимую часть текста (и курсор, если поле в фокусе или включён показ курсора).
+	 * @param time [EN] current GUI time in ms / [RU] текущее время GUI в мс
+	 * @param x    [EN] horizontal position hint / [RU] подсказка по X
+	 * @param y    [EN] vertical position hint / [RU] подсказка по Y
+	 */
 	virtual void Draw(int time, float x, float y);
 	
 private:
+	/*
+	 * [EN] Parses field-specific GUI properties ("cursorvar", "showcursor").
+	 * [RU] Разбирает собственные свойства поля ("cursorvar", "showcursor").
+	 * @param name [EN] property name from the .gui file / [RU] имя свойства из .gui-файла
+	 * @param src  [EN] parser positioned at the value / [RU] парсер, стоящий на значении
+	 * @return     [EN] true if consumed, false to let idWindow handle it / [RU] true если свойство обработано, false — пусть обработает idWindow
+	 */
 	virtual bool ParseInternalVar(const char *name, idParser *src);
+	/* [EN] Resets all per-field state to defaults. / [RU] Сбрасывает всё состояние поля в значения по умолчанию. */
 	void CommonInit();
+	/*
+	 * [EN] Recomputes how many leading characters must be hidden so the rest fits.
+	 * [RU] Пересчитывает, сколько первых символов нужно скрыть, чтобы остаток влез.
+	 * @param len [EN] total text length in characters / [RU] полная длина текста в символах
+	 */
 	void CalcPaintOffset(int len);
-	int cursorPos;
-	int lastTextLength;
-	int lastCursorPos;
-	int paintOffset;
-	bool showCursor;
-	idStr cursorVar;
+	int cursorPos;			// [EN] caret index in the full text / [RU] позиция курсора в полном тексте
+	int lastTextLength;		// [EN] text length at last scroll recalculation / [RU] длина текста при последнем пересчёте прокрутки
+	int lastCursorPos;		// [EN] caret index at last scroll recalculation / [RU] позиция курсора при последнем пересчёте
+	int paintOffset;		// [EN] number of leading characters scrolled out / [RU] число скрытых слева символов
+	bool showCursor;		// [EN] show caret even without focus ("showcursor") / [RU] показывать курсор даже без фокуса ("showcursor")
+	idStr cursorVar;		// [EN] GUI variable holding the caret index ("cursorvar") / [RU] переменная GUI с позицией курсора ("cursorvar")
 };
 
 #endif // __FIELDWINDOW_H
