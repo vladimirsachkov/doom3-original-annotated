@@ -68,5 +68,7 @@ After building, this module turns into `gamex86.dll`, which the engine (`DOOM3.e
 - `neo/game/Light.h/.cpp`, `Pvs.h/.cpp`, `Fx.h/.cpp`, `SmokeParticles.h/.cpp`, `SecurityCamera.h/.cpp`, `Sound.h/.cpp` — lights (brightness levels, breaking, networking), PVS area visibility, effects and smoke, security cameras, sound emitters (batch 8)
 - `neo/game/Game.h`, `GameEdit.h`, `Moveable.h`, `Item.h`, `Mover.h`, `Trigger.h`, `Target.h` — the main game object, the editor interface, moveables and exploding barrels, items, elevators/platforms/rotators, triggers and targets (batch 8)
 - `neo/game/gamesys/SysCvar.h/.cpp`, `SaveGame.h`, `Class.h`, `TypeInfo.h/.cpp`, `Event.h`, `DebugGraph.h/.cpp`, `NoGameTypeInfo.h`, `SysCmds.h` — all game cvars, save serialization, the class system and type reflection, events, the debug graph, console commands (batch 8)
+- `neo/game/IK.h/.cpp` — inverse kinematics: two-bone solver, walking with feet fitted to the floor, reaching a target with an arm (batch 9)
+- `neo/game/AF.h/.cpp` — the `idAF` articulated figure controller: loading `.af`, linking bodies to the skeleton, starting/stopping the ragdoll, save/restore, binding to other entities (batch 9)
 
 The rest of the module's files (`Game_local`, `Player`, `Entity`, `Actor`, `AI`, weapons, `anim`, `script` and part of `gamesys`) are planned for the following batches.
