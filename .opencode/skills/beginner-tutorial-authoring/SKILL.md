@@ -1,6 +1,6 @@
 ---
 name: beginner-tutorial-authoring
-description: Use when writing, outlining, or revising tutorials, step-by-step lessons, or module guides for beginner developers, especially Doom 3 modding tutorials and guides in docs/ru and docs/en. Explains in plain language what each method does and how it affects the game, one idea at a time, verifies commands and paths against the code, and keeps Russian and English editions separate. Используй, когда нужно написать или улучшить учебник/туториал для начинающих разработчиков и объяснить, что делают методы и как это влияет на игру.
+description: Use when writing, outlining, or revising tutorials, step-by-step lessons, or module guides for beginner developers, especially Doom 3 modding tutorials and guides in docs/ru and docs/en. Both Russian and English editions are mandatory for every tutorial. Explains in plain language what each method does and how it affects the game, one idea at a time, verifies commands and paths against the code, and keeps Russian and English editions separate. Используй, когда нужно написать или улучшить учебник/туториал для начинающих разработчиков и объяснить, что делают методы и как это влияет на игру; обе версии — русская и английская — обязательны.
 ---
 
 # Учебники для начинающих
@@ -15,6 +15,7 @@ description: Use when writing, outlining, or revising tutorials, step-by-step le
 
 ## Две языковые версии
 
+- **Английская версия обязательна.** Любой учебник, урок или модульный гайд делается в двух версиях: русской (`docs/ru/`, `docs/tutorials/ru/`) **и** английской (`docs/en/`, `docs/tutorials/en/`). Даже если пользователь попросил только по-русски, английская версия всё равно обязательна — не откладывай её «на потом».
 - Учебники живут **раздельно**: русская версия — `docs/ru/`, английская — `docs/en/`; туториалы — `docs/tutorials/ru/` и `docs/tutorials/en/`.
 - Не смешивай языки в одном тексте. Русская и английская версии — самостоятельные тексты с одинаковой структурой и фактами.
 - Общие документы (`README.md`, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`) остаются двуязычными.
