@@ -67,5 +67,7 @@
 - `neo/framework/DeclManager.h` — интерфейс менеджера деклараций: типы `declType_t`, регистрация типов и папок, поиск и перезагрузка деклараций, команды `list*`/`print*` (партия 3).
 - `neo/framework/Unzip.h` — API распаковки ZIP-архивов (`.pk4`): структуры архива и записи, `unzOpen`, обход файлов, чтение с распаковкой и проверкой CRC (партия 3).
 - `neo/framework/FileSystem.h` — интерфейс виртуальной файловой системы `idFileSystem`: пути `fs_*`, поиск в папках и `.pk4`, моды (`fs_game`), чтение/запись/удаление файлов, режим `pure`, список карт (партия 3).
+- `neo/framework/DeclTable.h`, `neo/framework/DeclTable.cpp` — декларация `table`: кривая из чисел, `snap`/`clamp`, линейная интерполяция с зацикливанием или ограничением, поиск `TableLookup` (партия 3).
+- `neo/framework/DeclSkin.h`, `neo/framework/DeclSkin.cpp` — декларация `skin`: список замен материалов, шаблон `*`, `RemapShaderBySkin`, связи с моделями для редактора (партия 3).
 
 Остальные файлы (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, `Session_menu.cpp` и др.) — в следующих партиях.

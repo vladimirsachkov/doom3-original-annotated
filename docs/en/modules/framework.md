@@ -67,5 +67,7 @@ Imagine that `framework` is the **building manager** of the engine. It doesn't p
 - `neo/framework/DeclManager.h` — declaration manager interface: `declType_t` kinds, registering types and folders, finding/reloading declarations, `list*`/`print*` commands (batch 3).
 - `neo/framework/Unzip.h` — ZIP (`.pk4`) unpacking API: archive and entry structures, `unzOpen`, directory walking, decompressing reads and CRC checking (batch 3).
 - `neo/framework/FileSystem.h` — the `idFileSystem` virtual file system interface: `fs_*` paths, lookup in folders and `.pk4`, mods (`fs_game`), file read/write/remove, pure mode, map list (batch 3).
+- `neo/framework/DeclTable.h`, `neo/framework/DeclTable.cpp` — the `table` declaration: a numeric curve, `snap`/`clamp`, linear interpolation with wrap or clamp, `TableLookup` evaluation (batch 3).
+- `neo/framework/DeclSkin.h`, `neo/framework/DeclSkin.cpp` — the `skin` declaration: material replacement list, `*` wildcard, `RemapShaderBySkin`, editor-only model associations (batch 3).
 
 The remaining files (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, `Session_menu.cpp`, etc.) are planned for the next batches.

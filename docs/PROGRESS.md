@@ -44,8 +44,10 @@ Updated after the second annotation batch, the split of the documentation into R
 | `neo/framework` | `DeclManager.h` | интерфейс менеджера деклараций: типы `declType_t`, регистрация типов и папок, поиск/перезагрузка деклараций, `list*`/`print*`, гарантии стабильности указателей |
 | `neo/framework` | `Unzip.h` | API распаковки ZIP-архивов (`.pk4`): структуры архива и записи, `unzOpen`/`unzGoToNextFile`/`unzOpenCurrentFile`/`unzReadCurrentFile`, коды ошибок `UNZ_*` |
 | `neo/framework` | `FileSystem.h` | интерфейс виртуальной файловой системы: пути `fs_*`, поиск в папках и `.pk4`, моды (`fs_game`), чтение/запись/удаление, режим `pure`, список карт |
+| `neo/framework` | `DeclTable.h`, `DeclTable.cpp` | декларация `table`: кривая из чисел, `snap`/`clamp`, линейная интерполяция с зацикливанием или ограничением |
+| `neo/framework` | `DeclSkin.h`, `DeclSkin.cpp` | декларация `skin`: список замен материалов, шаблон `*`, `RemapShaderBySkin`, связи с моделями для редактора |
 
-Итого в третьей партии: **7 файлов**. Всего: **66 файлов исходников/заголовков** с двуязычными комментариями RU/EN.
+Итого в третьей партии: **11 файлов**. Всего: **70 файлов исходников/заголовков** с двуязычными комментариями RU/EN.
 
 ## Сделано в четвёртой партии / Batch 4 (done)
 
@@ -58,7 +60,7 @@ Updated after the second annotation batch, the split of the documentation into R
 | `neo/game/physics` | `Physics_StaticMulti.h`, `Physics_StaticMulti.cpp` | несколько статичных клип-моделей у одной сущности: трассировка и контакты по всем моделям |
 | `neo/game/physics` | `Push.h` | интерфейс `idPush`: флаги `PUSHFL_*`, расталкивание сущностей движущимся объектом, сохранение и откат позиций |
 
-Итого в четвёртой партии: **12 файлов**. Всего: **78 файлов исходников/заголовков** с двуязычными комментариями RU/EN.
+Итого в четвёртой партии: **12 файлов**. Всего: **82 файла исходников/заголовков** с двуязычными комментариями RU/EN.
 
 ## Туториалы и документация / Tutorials and documentation (done)
 
