@@ -82,6 +82,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в шестой партии: **2 файла**. Всего: **93 файла исходников/заголовков** с двуязычными комментариями RU/EN.
 
+## Сделано в седьмой партии / Batch 7 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/cm` | `CollisionModel_load.cpp`, `CollisionModel_translate.cpp`, `CollisionModel_rotate.cpp` | загрузка коллизионных моделей (`.cm` из `dmap`, `idTraceModel`, построение деревьев) и два главных геометрических запроса: поступательное перемещение (`Translation`) и вращение (`Rotation`) с поиском первого контакта по полигонам и рёбрам |
+
+Итого в седьмой партии: **3 файла**. Всего: **96 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/cm` прокомментирован полностью (10 из 10 файлов).
+
 ## Туториалы и документация / Tutorials and documentation (done)
 
 - Документация разделена на две самостоятельные языковые версии: **русскую** (`docs/ru/`, оглавление `docs/ru/README.md`, учебники по модулям в `docs/ru/modules/`) и **английскую** (`docs/en/`, оглавление `docs/en/README.md`, учебники в `docs/en/modules/`). Общие документы (`README.md` в корне, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`) двуязычные; комментарии в коде `neo/` — двуязычные `[EN]`/`[RU]`.
@@ -103,8 +111,7 @@ Updated after the second annotation batch, the split of the documentation into R
 1. `neo/game` — остальные файлы (Player, AI, Entity, Game_local, оружие, триггеры, скрипты).
 2. `neo/framework` — остальные файлы (FileSystem.cpp, DeclManager.cpp, Session.cpp, Session_menu.cpp и т. д.).
 3. `neo/idlib` — `List.h`, математика, геометрия, `bv`, хеширование.
-4. `neo/cm` — оставшиеся файлы (`load`, `translate`, `rotate`).
-5. `neo/ui` — остальные окна, `UserInterface`, `DeviceContext`.
-6. `neo/renderer`, `neo/sound`, `neo/sys`.
-7. `neo/d3xp` (аддон), `neo/tools`, `neo/MayaImport`.
-8. Сторонние `neo/curl` и `neo/openal` — по отдельному согласованию.
+4. `neo/ui` — остальные окна, `UserInterface`, `DeviceContext`.
+5. `neo/renderer`, `neo/sound`, `neo/sys`.
+6. `neo/d3xp` (аддон), `neo/tools`, `neo/MayaImport`.
+7. Сторонние `neo/curl` и `neo/openal` — по отдельному согласованию.

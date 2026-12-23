@@ -42,5 +42,8 @@
 - `neo/cm/CollisionModel_debug.cpp`
 - `neo/cm/CollisionModel_contents.cpp` — contents tests (air/solid/water): point, edges, vertices, polygons and the trace model against brushes and polygons (batch 2)
 - `neo/cm/CollisionModel_files.cpp` — reading and writing `.cm` collision-model files, caching and memory accounting (batch 2)
+- `neo/cm/CollisionModel_load.cpp` — loading collision models: `.cm` files, building from `idTraceModel` (box, capsule, hull), brushes/polygons/edges, array optimization and tree construction (batch 7)
+- `neo/cm/CollisionModel_translate.cpp` — translating a model: tracing vertices and edges through polygons, collecting contacts, returning the fraction of the path traveled (batch 7)
+- `neo/cm/CollisionModel_rotate.cpp` — rotating a model: tracing during rotation, finding the first touch on edges and planes, `Rotation180` and the common `Rotation` (batch 7)
 
-The remaining three files (`load`, `translate`, `rotate`) are coming in the next batches.
+The `neo/cm` module is fully annotated (10 of 10 files).
