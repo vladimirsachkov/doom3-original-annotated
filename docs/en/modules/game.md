@@ -62,6 +62,7 @@ After building, this module turns into `gamex86.dll`, which the engine (`DOOM3.e
 - `neo/game/physics/Clip.h/.cpp` — wrapper around `cm`: `idClip`/`idClipModel`, tracing, contacts, contents/masks, trace- and render-model cache (batch 5)
 - `neo/game/physics/Push.cpp` — `idPush` implementation: classic pushing and the experimental `NEW_PUSH` branch (batch 5)
 - `neo/game/physics/Physics_Player.h/.cpp` — player physics: `PM_*` modes, sliding, stairs, ducking, jumps, water, ladders, noclip (batch 5)
+- `neo/game/physics/Physics_AF.h/.cpp` — articulated figure (AF/ragdoll) physics: `idPhysics_AF`, `idAFBody` bodies, joint constraints, `idAFTree`, LCP solver, friction, rest, saving and snapshots (batch 6)
 - `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — the "world" entity: map gravity, `no_stamina`, starting the map script and `call*` functions (batch 2)
 
-The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts, plus physics `Physics_AF.h/.cpp`) are planned for the following batches.
+The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts) are planned for the following batches.

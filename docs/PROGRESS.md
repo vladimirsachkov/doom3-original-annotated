@@ -74,6 +74,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в пятой партии: **9 файлов**. Всего: **91 файл исходников/заголовков** с двуязычными комментариями RU/EN.
 
+## Сделано в шестой партии / Batch 6 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game/physics` | `Physics_AF.h`, `Physics_AF.cpp` | физика сочленённых фигур (`idPhysics_AF`, AF = Articulated Figure, ragdoll): тела `idAFBody`, ограничения-суставы (шарнир, шар в гнезде, универсальный, скользящий, пружина, контакт, конус/пирамида, подвеска), деревья тел `idAFTree`, решатель LCP/ODE, трение, покой, сохранение и снапшоты |
+
+Итого в шестой партии: **2 файла**. Всего: **93 файла исходников/заголовков** с двуязычными комментариями RU/EN.
+
 ## Туториалы и документация / Tutorials and documentation (done)
 
 - Документация разделена на две самостоятельные языковые версии: **русскую** (`docs/ru/`, оглавление `docs/ru/README.md`, учебники по модулям в `docs/ru/modules/`) и **английскую** (`docs/en/`, оглавление `docs/en/README.md`, учебники в `docs/en/modules/`). Общие документы (`README.md` в корне, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`) двуязычные; комментарии в коде `neo/` — двуязычные `[EN]`/`[RU]`.
@@ -92,7 +100,7 @@ Updated after the second annotation batch, the split of the documentation into R
 
 ## Следующие партии / Next batches
 
-1. `neo/game` — остальные файлы (Player, AI, Entity, Game_local, оружие, триггеры, скрипты; оставшаяся физика: `Physics_AF.h/.cpp`).
+1. `neo/game` — остальные файлы (Player, AI, Entity, Game_local, оружие, триггеры, скрипты).
 2. `neo/framework` — остальные файлы (FileSystem.cpp, DeclManager.cpp, Session.cpp, Session_menu.cpp и т. д.).
 3. `neo/idlib` — `List.h`, математика, геометрия, `bv`, хеширование.
 4. `neo/cm` — оставшиеся файлы (`load`, `translate`, `rotate`).
