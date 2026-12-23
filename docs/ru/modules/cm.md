@@ -1,6 +1,4 @@
-# Модуль `neo/cm` — Collision Model (столкновения) (RU)
-
-> **EN (short):** `neo/cm` is Doom 3's collision model library: it converts map brushes and trace models into polygon/edge/node trees and answers contents, trace, contact and debug-visualization queries. It is used by both the game physics (`neo/game/physics/Clip.cpp`) and the renderer/editors.
+# Модуль `neo/cm` — Collision Model (столкновения)
 
 ## Что это такое простыми словами
 

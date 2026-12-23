@@ -1,6 +1,4 @@
-# Модуль `neo/sound` — звук (RU)
-
-> **EN (short):** `neo/sound` is Doom 3's audio system: sound world, channels, decoding of WAV/OGG, 3D attenuation/positioning, music and voice, using the Ogg Vorbis library bundled in `OggVorbis/`.
+# Модуль `neo/sound` — звук
 
 ## Что это такое простыми словами
 

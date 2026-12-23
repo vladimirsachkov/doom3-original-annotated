@@ -1,6 +1,4 @@
-# Модуль `neo/openal` — библиотека OpenAL (сторонний код) (RU)
-
-> **EN (short):** `neo/openal` is a bundled third-party OpenAL implementation/headers used by Doom 3's sound backend. It is not id Software code and has its own license.
+# Модуль `neo/openal` — библиотека OpenAL (сторонний код)
 
 ## Что это такое простыми словами
 

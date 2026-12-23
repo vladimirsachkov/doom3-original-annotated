@@ -1,6 +1,4 @@
-# Модуль `neo/framework` — каркас движка (RU)
-
-> **EN (short):** `neo/framework` glues everything together: startup, common services (`idCommon`), console, cvars, commands, files/pk4, config/input, declarations (materials, models, sounds), sessions and menus, plus the async network layer in `async/`.
+# Модуль `neo/framework` — каркас движка
 
 ## Что это такое простыми словами
 

@@ -1,6 +1,4 @@
-# Модуль `neo/idlib` — «стандартная библиотека» Doom 3 (RU)
-
-> **EN (short):** `neo/idlib` is id Software's own foundation library used by every other module: strings, containers, math, geometry, bounding volumes, hashing, precompiled header plumbing.
+# Модуль `neo/idlib` — «стандартная библиотека» Doom 3
 
 ## Что это такое простыми словами
 

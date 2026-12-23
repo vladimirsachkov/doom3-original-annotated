@@ -1,6 +1,4 @@
-# Модуль `neo/TypeInfo` — генератор таблиц типов C++ (RU)
-
-> **EN (short):** `neo/TypeInfo` is a small developer tool that parses Doom 3 C++ headers and generates `TypeInfo.cpp` tables. Those tables describe classes, variables, enums and constants so the game can save/restore objects, expose script variables and instantiate classes by name.
+# Модуль `neo/TypeInfo` — генератор таблиц типов C++
 
 ## Что это такое простыми словами
 

@@ -1,6 +1,4 @@
-# Модуль `neo/d3xp` — дополнение Resurrection of Evil (RU)
-
-> **EN (short):** `neo/d3xp` is the game code of the Doom 3 expansion *Resurrection of Evil* (RoE). It is a separate game DLL built from a copy of `neo/game`, with its own weapons, monsters, artifacts and physics additions.
+# Модуль `neo/d3xp` — дополнение Resurrection of Evil
 
 ## Что это такое простыми словами
 

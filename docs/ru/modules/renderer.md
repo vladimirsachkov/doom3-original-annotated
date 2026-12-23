@@ -1,6 +1,4 @@
-# Модуль `neo/renderer` — графика (RU)
-
-> **EN (short):** `neo/renderer` draws the frame with OpenGL: render world, models, images/textures, materials/shaders, light interactions and shadows, plus a bundled `jpeg-6` decoder.
+# Модуль `neo/renderer` — графика
 
 ## Что это такое простыми словами
 

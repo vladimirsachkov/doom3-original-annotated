@@ -1,6 +1,4 @@
-# Модуль `neo/game` — правила игры (RU)
-
-> **EN (short):** `neo/game` is the original single-player game DLL: entities, the player, monsters, weapons, physics, triggers, scripting and save games. Start with `Game_local.cpp`, `Player.cpp`, `Entity.cpp`, `ai/AI.cpp`.
+# Модуль `neo/game` — правила игры
 
 ## Что это такое простыми словами
 

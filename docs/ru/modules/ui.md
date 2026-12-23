@@ -1,6 +1,4 @@
-# Модуль `neo/ui` — внутренний GUI движка (RU)
-
-> **EN (short):** `neo/ui` implements the engine's built-in GUI system: windows, buttons, lists, sliders, text fields, render targets, key bindings and GUI scripts used by menus, HUD and PDA.
+# Модуль `neo/ui` — внутренний GUI движка
 
 ## Что это такое простыми словами
 

@@ -1,6 +1,4 @@
-# Модуль `neo/sys` — системный слой и платформы (RU)
-
-> **EN (short):** `neo/sys` is the platform abstraction: entry point, window/OpenGL context creation, OS input, timers, threads, filesystem calls, dynamic libraries, console/log output for Windows, Linux, macOS and stub builds.
+# Модуль `neo/sys` — системный слой и платформы
 
 ## Что это такое простыми словами
 

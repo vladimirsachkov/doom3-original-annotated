@@ -1,6 +1,4 @@
-# Модуль `neo/tools` — редакторы, компиляторы и утилиты (RU)
-
-> **EN (short):** `neo/tools` contains developer tools and editors shipped with the Doom 3 source: map compiler (`dmap`), AAS generator, GUI editor, particle editor, material editor, Radiant map editor, AF editor, script debugger, sound tools and common MFC helpers.
+# Модуль `neo/tools` — редакторы, компиляторы и утилиты
 
 ## Что это такое простыми словами
 

@@ -1,6 +1,4 @@
-# Модуль `neo/MayaImport` — плагин экспорта из Maya (RU)
-
-> **EN (short):** `neo/MayaImport` is the source of the Autodesk Maya plug-in that exports meshes, skeletons and animations from Maya into Doom 3 formats (e.g. MD5/MayaImport data).
+# Модуль `neo/MayaImport` — плагин экспорта из Maya
 
 ## Что это такое простыми словами
 

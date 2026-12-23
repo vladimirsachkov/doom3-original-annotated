@@ -1,6 +1,4 @@
-# Модуль `neo/curl` — библиотека libcurl (сторонний код) (RU)
-
-> **EN (short):** `neo/curl` is a bundled copy of the third-party libcurl library used by Doom 3 for HTTP/FTP transfers (e.g. server browser/network utilities). It is not id Software's own code and has its own license.
+# Модуль `neo/curl` — библиотека libcurl (сторонний код)
 
 ## Что это такое простыми словами
 

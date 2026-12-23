@@ -1,6 +1,4 @@
-# Общая картина: как устроен Doom 3 / Big picture (RU)
-
-> **EN (short):** This page is a beginner-friendly map of the Doom 3 source tree: the main modules, how a frame flows through the engine, and where to start reading.
+# Общая картина: как устроен Doom 3
 
 ## 1. Что лежит в корне проекта
 
@@ -67,11 +65,11 @@
 
 Если ты совсем новичок:
 
-0. `docs/modules/for-beginners.md` — если C++ в новинку: что такое класс, указатель, `idVec3`, `Think` и другие страшные слова.
-1. `docs/modules/idlib.md` — какие готовые инструменты уже есть (чтобы не писать своё).
-2. `docs/modules/framework.md` — как движок стартует и крутит кадр.
-3. `docs/modules/game.md` — как устроена сама игра.
-4. `docs/modules/cm.md` — как работает столкновение объектов.
+0. `docs/ru/modules/for-beginners.md` — если C++ в новинку: что такое класс, указатель, `idVec3`, `Think` и другие страшные слова.
+1. `docs/ru/modules/idlib.md` — какие готовые инструменты уже есть (чтобы не писать своё).
+2. `docs/ru/modules/framework.md` — как движок стартует и крутит кадр.
+3. `docs/ru/modules/game.md` — как устроена сама игра.
+4. `docs/ru/modules/cm.md` — как работает столкновение объектов.
 5. Дальше — тот модуль, который нужен по задаче.
 
 ## 7. Важно про сборку
