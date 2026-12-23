@@ -1,4 +1,4 @@
-/*
+﻿/*
 ===========================================================================
 
 Doom 3 GPL Source Code
@@ -34,6 +34,8 @@ If you have questions concerning this license or the applicable additional terms
 ===============================================================================
 */
 
+// [EN] Updated every time a new demo pk4 file is built.
+// [RU] Обновляется каждый раз при построении нового демо-архива pk4.
 // every time a new demo pk4 file is built, this checksum must be updated.
 // the easiest way to get it is to just run the game and see what it spits out
 #define	DEMO_PAK_CHECKSUM				0xfe75bbef
