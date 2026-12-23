@@ -90,6 +90,17 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в седьмой партии: **3 файла**. Всего: **96 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/cm` прокомментирован полностью (10 из 10 файлов).
 
+## Сделано в восьмой партии / Batch 8 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game` (заголовки) | `Camera.h`, `Light.h`, `PlayerView.h`, `Pvs.h`, `Fx.h`, `SmokeParticles.h`, `SecurityCamera.h`, `Sound.h`, `EndLevel.h`, `PlayerIcon.h`, `GameEdit.h`, `Moveable.h`, `Item.h`, `Game.h`, `Mover.h`, `Trigger.h`, `Target.h` | интерфейсы камер, света, вида игрока, PVS, эффектов, дыма, камер наблюдения, звука, концовки уровня, иконок игрока, редактора игры, движимых объектов, предметов, главного игрового объекта, лифтов/платформ, триггеров и целей |
+| `neo/game` (реализации) | `Camera.cpp`, `Fx.cpp`, `PlayerView.cpp`, `SmokeParticles.cpp`, `SecurityCamera.cpp`, `Sound.cpp`, `Light.cpp`, `Pvs.cpp`, `EndLevel.cpp`, `PlayerIcon.cpp`, `gamesys/SysCvar.h/.cpp`, `gamesys/SaveGame.h`, `gamesys/Class.h`, `gamesys/TypeInfo.cpp` | камера и её анимация, эффекты и дым, вид и тряска игрока, камеры наблюдения, звук, свет (мерцание/поломка/сеть), PVS (видимость областей), концовка уровня, иконки игрока, все cvars игры, сериализация сохранений, система классов и рефлексия типов |
+| `neo/game/gamesys` | `DebugGraph.h/.cpp`, `Event.h`, `NoGameTypeInfo.h`, `SysCmds.h`, `TypeInfo.h` | отладочный граф, события, заглушка таблицы типов, объявления консольных команд и дескриптор типа |
+| `neo/ui` | `ChoiceWindow.h`, `EditWindow.h`, `ListGUI.h`, `ListGUILocal.h`, `ListWindow.h`, `RenderWindow.h`, `SliderWindow.h`, `Winvar.cpp`, `Rectangle.h` | окна выбора, редактирования, списков и ползунков, рендер-окно, переменные GUI и геометрия прямоугольника |
+
+Итого в восьмой партии: **47 файлов**. Всего: **143 файла исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 74 из 135 файлов, `neo/ui` — на 17 из 44.
+
 ## Туториалы и документация / Tutorials and documentation (done)
 
 - Документация разделена на две самостоятельные языковые версии: **русскую** (`docs/ru/`, оглавление `docs/ru/README.md`, учебники по модулям в `docs/ru/modules/`) и **английскую** (`docs/en/`, оглавление `docs/en/README.md`, учебники в `docs/en/modules/`). Общие документы (`README.md` в корне, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`) двуязычные; комментарии в коде `neo/` — двуязычные `[EN]`/`[RU]`.

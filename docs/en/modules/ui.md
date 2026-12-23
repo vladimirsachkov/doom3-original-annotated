@@ -48,5 +48,6 @@ There are no files for specific menus here (`mainmenu.gui` lives in the game dat
 - `neo/ui/FieldWindow.h` / `.cpp` — a text input field.
 - `neo/ui/BindWindow.h` / `.cpp` — the key binding setup window.
 - `neo/ui/MarkerWindow.h` / `.cpp` — the marker window / demo stats graph.
+- `neo/ui/ChoiceWindow.h`, `EditWindow.h`, `ListGUI.h`, `ListGUILocal.h`, `ListWindow.h`, `RenderWindow.h`, `SliderWindow.h`, `Rectangle.h`, `Winvar.cpp` — choice, edit, list and slider windows, the render window, rectangle geometry and GUI variables (batch 8).
 
-The remaining files (the base `idWindow`, `UserInterface`, `DeviceContext`, sliders, lists, etc.) are planned for the next batches.
+The remaining files (the base `idWindow`, `UserInterface`, `DeviceContext`, the other windows and the in-game GUIs) are planned for the next batches.

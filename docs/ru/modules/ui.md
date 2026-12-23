@@ -48,5 +48,6 @@
 - `neo/ui/FieldWindow.h` / `.cpp` — текстовое поле ввода.
 - `neo/ui/BindWindow.h` / `.cpp` — окно настройки привязки клавиш.
 - `neo/ui/MarkerWindow.h` / `.cpp` — окно меток/графика статистики демки.
+- `neo/ui/ChoiceWindow.h`, `EditWindow.h`, `ListGUI.h`, `ListGUILocal.h`, `ListWindow.h`, `RenderWindow.h`, `SliderWindow.h`, `Rectangle.h`, `Winvar.cpp` — окна выбора, редактирования, списков и ползунков, рендер-окно, геометрия прямоугольника и переменные GUI (партия 8).
 
-Остальные файлы (базовый `idWindow`, `UserInterface`, `DeviceContext`, слайдеры, списки и т. д.) — в следующих партиях.
+Остальные файлы (базовый `idWindow`, `UserInterface`, `DeviceContext`, остальные окна и игровые GUI) — в следующих партиях.

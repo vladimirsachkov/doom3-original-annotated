@@ -64,5 +64,9 @@ After building, this module turns into `gamex86.dll`, which the engine (`DOOM3.e
 - `neo/game/physics/Physics_Player.h/.cpp` — player physics: `PM_*` modes, sliding, stairs, ducking, jumps, water, ladders, noclip (batch 5)
 - `neo/game/physics/Physics_AF.h/.cpp` — articulated figure (AF/ragdoll) physics: `idPhysics_AF`, `idAFBody` bodies, joint constraints, `idAFTree`, LCP solver, friction, rest, saving and snapshots (batch 6)
 - `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — the "world" entity: map gravity, `no_stamina`, starting the map script and `call*` functions (batch 2)
+- `neo/game/Camera.h/.cpp`, `PlayerView.h/.cpp`, `EndLevel.h/.cpp`, `PlayerIcon.h/.cpp` — cameras and their animation, the player view and its shake, level end, player icons on screen (batch 8)
+- `neo/game/Light.h/.cpp`, `Pvs.h/.cpp`, `Fx.h/.cpp`, `SmokeParticles.h/.cpp`, `SecurityCamera.h/.cpp`, `Sound.h/.cpp` — lights (brightness levels, breaking, networking), PVS area visibility, effects and smoke, security cameras, sound emitters (batch 8)
+- `neo/game/Game.h`, `GameEdit.h`, `Moveable.h`, `Item.h`, `Mover.h`, `Trigger.h`, `Target.h` — the main game object, the editor interface, moveables and exploding barrels, items, elevators/platforms/rotators, triggers and targets (batch 8)
+- `neo/game/gamesys/SysCvar.h/.cpp`, `SaveGame.h`, `Class.h`, `TypeInfo.h/.cpp`, `Event.h`, `DebugGraph.h/.cpp`, `NoGameTypeInfo.h`, `SysCmds.h` — all game cvars, save serialization, the class system and type reflection, events, the debug graph, console commands (batch 8)
 
-The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts) are planned for the following batches.
+The rest of the module's files (`Game_local`, `Player`, `Entity`, `Actor`, `AI`, weapons, `anim`, `script` and part of `gamesys`) are planned for the following batches.

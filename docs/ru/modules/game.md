@@ -64,5 +64,9 @@
 - `neo/game/physics/Physics_Player.h/.cpp` — физика игрока: режимы `PM_*`, скольжение, ступени, присед, прыжки, вода, лестницы, noclip (партия 5)
 - `neo/game/physics/Physics_AF.h/.cpp` — физика сочленённых фигур (AF/ragdoll): `idPhysics_AF`, тела `idAFBody`, суставы-ограничения, `idAFTree`, решатель LCP, трение, покой, сохранение и снапшоты (партия 6)
 - `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — сущность «мир»: гравитация карты, `no_stamina`, запуск скрипта карты и функций из `call*` (партия 2)
+- `neo/game/Camera.h/.cpp`, `PlayerView.h/.cpp`, `EndLevel.h/.cpp`, `PlayerIcon.h/.cpp` — камеры и их анимация, вид и тряска игрока, концовка уровня, иконки игрока на экране (партия 8)
+- `neo/game/Light.h/.cpp`, `Pvs.h/.cpp`, `Fx.h/.cpp`, `SmokeParticles.h/.cpp`, `SecurityCamera.h/.cpp`, `Sound.h/.cpp` — свет (уровни яркости, поломка, сеть), PVS-видимость областей, эффекты и дым, камеры наблюдения, звуковые эмиттеры (партия 8)
+- `neo/game/Game.h`, `GameEdit.h`, `Moveable.h`, `Item.h`, `Mover.h`, `Trigger.h`, `Target.h` — главный игровой объект, интерфейс редактора, движимые объекты и взрывающиеся бочки, предметы, лифты/платформы/вращатели, триггеры и цели (партия 8)
+- `neo/game/gamesys/SysCvar.h/.cpp`, `SaveGame.h`, `Class.h`, `TypeInfo.h/.cpp`, `Event.h`, `DebugGraph.h/.cpp`, `NoGameTypeInfo.h`, `SysCmds.h` — все cvars игры, сериализация сохранений, система классов и рефлексия типов, события, отладочный граф, консольные команды (партия 8)
 
-Остальные файлы модуля (`Game_local`, `Player`, `Entity`, `AI`, оружие, триггеры, скрипты) планируется комментировать следующими партиями.
+Остальные файлы модуля (`Game_local`, `Player`, `Entity`, `Actor`, `AI`, оружие, `anim`, `script` и часть `gamesys`) планируется комментировать следующими партиями.
