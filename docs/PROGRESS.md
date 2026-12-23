@@ -45,6 +45,19 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в третьей партии: **5 файлов**. Всего: **64 файла исходников/заголовков** с двуязычными комментариями RU/EN.
 
+## Сделано в четвёртой партии / Batch 4 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game/physics` | `Physics.h`, `Physics_Base.h`, `Physics_Base.cpp` | базовый интерфейс `idPhysics` и `idPhysics_Base`: гравитация, контакты, маска/содержимое, сохранение и восстановление, отладочная отрисовка скорости |
+| `neo/game/physics` | `Physics_Actor.h`, `Physics_Actor.cpp` | физика актёров: клип-модель, опора/пол, движение скольжением, подъём по ступеням, трение и уклон |
+| `neo/game/physics` | `Physics_Monster.h`, `Physics_Monster.cpp` | физика монстров: состояния `MM_*`, ходьба и падение, проверка пола и слишком крутого уклона |
+| `neo/game/physics` | `Physics_Static.h`, `Physics_Static.cpp` | статичная физика: одна неподвижная клип-модель, содержимое/маска, сохранение/восстановление |
+| `neo/game/physics` | `Physics_StaticMulti.h`, `Physics_StaticMulti.cpp` | несколько статичных клип-моделей у одной сущности: трассировка и контакты по всем моделям |
+| `neo/game/physics` | `Push.h` | интерфейс `idPush`: флаги `PUSHFL_*`, расталкивание сущностей движущимся объектом, сохранение и откат позиций |
+
+Итого в четвёртой партии: **12 файлов**. Всего: **76 файлов исходников/заголовков** с двуязычными комментариями RU/EN.
+
 ## Туториалы и документация / Tutorials and documentation (done)
 
 - Документация разделена на две самостоятельные языковые версии: **русскую** (`docs/ru/`, оглавление `docs/ru/README.md`, учебники по модулям в `docs/ru/modules/`) и **английскую** (`docs/en/`, оглавление `docs/en/README.md`, учебники в `docs/en/modules/`). Общие документы (`README.md` в корне, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`) двуязычные; комментарии в коде `neo/` — двуязычные `[EN]`/`[RU]`.
@@ -63,7 +76,7 @@ Updated after the second annotation batch, the split of the documentation into R
 
 ## Следующие партии / Next batches
 
-1. `neo/game` — остальные файлы (Player, AI, Entity, Game_local, оружие, триггеры, скрипты, физика тел, классы `Physics_*`).
+1. `neo/game` — остальные файлы (Player, AI, Entity, Game_local, оружие, триггеры, скрипты; оставшаяся физика: `Physics_Parametric`, `Physics_RigidBody`, `Physics_Player`, `Clip`, `Physics_AF`, `Push.cpp`).
 2. `neo/framework` — остальные файлы (FileSystem.cpp, DeclManager.cpp, Session.cpp, Session_menu.cpp и т. д.).
 3. `neo/idlib` — `List.h`, математика, геометрия, `bv`, хеширование.
 4. `neo/cm` — оставшиеся файлы (`load`, `translate`, `rotate`).

@@ -52,6 +52,11 @@
 - `neo/game/physics/Force_Spring.h` / `.cpp`
 - `neo/game/physics/Force_Field.h` / `.cpp`
 - `neo/game/physics/Physics.cpp`
+- `neo/game/physics/Physics.h`, `Physics_Base.h/.cpp` — базовый интерфейс `idPhysics` и `idPhysics_Base`: гравитация, контакты, маска/содержимое, сохранение и восстановление состояния, отладочная отрисовка скорости (партия 4)
+- `neo/game/physics/Physics_Actor.h/.cpp` — физика актёров: клип-модель, опора/пол, движение скольжением, подъём по ступеням, трение и проверка уклона (партия 4)
+- `neo/game/physics/Physics_Monster.h/.cpp` — физика монстров: состояния `MM_*`, ходьба и падение, проверка пола и слишком крутого уклона (партия 4)
+- `neo/game/physics/Physics_Static.h/.cpp`, `Physics_StaticMulti.h/.cpp` — статичные клип-модели (одна и несколько): содержимое/маска, контакты, сохранение/восстановление (партия 4)
+- `neo/game/physics/Push.h` — интерфейс `idPush`: флаги `PUSHFL_*`, расталкивание сущностей при движении, сохранение и откат их позиций (партия 4)
 - `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — сущность «мир»: гравитация карты, `no_stamina`, запуск скрипта карты и функций из `call*` (партия 2)
 
-Остальные файлы модуля (`Game_local`, `Player`, `Entity`, `AI`, оружие, триггеры, скрипты и др.) планируется комментировать следующими партиями.
+Остальные файлы модуля (`Game_local`, `Player`, `Entity`, `AI`, оружие, триггеры, скрипты, а также физика `Physics_Parametric`, `Physics_RigidBody`, `Physics_Player`, `Clip`, `Physics_AF`, `Push.cpp`) планируется комментировать следующими партиями.

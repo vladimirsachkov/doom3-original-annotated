@@ -52,6 +52,11 @@ After building, this module turns into `gamex86.dll`, which the engine (`DOOM3.e
 - `neo/game/physics/Force_Spring.h` / `.cpp`
 - `neo/game/physics/Force_Field.h` / `.cpp`
 - `neo/game/physics/Physics.cpp`
+- `neo/game/physics/Physics.h`, `Physics_Base.h/.cpp` — the base `idPhysics` interface and `idPhysics_Base`: gravity, contacts, clip mask/contents, saving and restoring state, debug velocity drawing (batch 4)
+- `neo/game/physics/Physics_Actor.h/.cpp` — actor physics: clip model, ground/floor, sliding movement, stair stepping, friction and slope checks (batch 4)
+- `neo/game/physics/Physics_Monster.h/.cpp` — monster physics: `MM_*` states, walking and falling, floor and too-steep-slope checks (batch 4)
+- `neo/game/physics/Physics_Static.h/.cpp`, `Physics_StaticMulti.h/.cpp` — static clip models (single and multiple): contents/mask, contacts, save/restore (batch 4)
+- `neo/game/physics/Push.h` — the `idPush` interface: `PUSHFL_*` flags, pushing entities while moving, saving and restoring their positions (batch 4)
 - `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — the "world" entity: map gravity, `no_stamina`, starting the map script and `call*` functions (batch 2)
 
-The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts, etc.) are planned for the following batches.
+The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts, plus physics files `Physics_Parametric`, `Physics_RigidBody`, `Physics_Player`, `Clip`, `Physics_AF`, `Push.cpp`) are planned for the following batches.
