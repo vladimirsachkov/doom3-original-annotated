@@ -21,7 +21,7 @@ Imagine that `framework` is the **building manager** of the engine. It doesn't p
 | `Console.h/.cpp` | The console that slides down on `~`: entering commands, history, autocompletion. |
 | `CmdSystem.h/.cpp` | The registry of console commands: `map`, `god`, `spawn`, `bind`, etc. |
 | `CVarSystem.h/.cpp` | The registry of `cvar`s — settings like `g_gravity`, `r_mode`, `in_mouse`. |
-| `FileSystem.h/.cpp`, `File.h/.cpp`, `Unzip.cpp` | The virtual file system: looks for files in folders and `.pk4` archives, reads/writes, unpacks zip. |
+| `FileSystem.h/.cpp`, `DeclManager.h/.cpp`, `File.h/.cpp`, `Unzip.cpp` | The virtual file system: looks for files in folders and `.pk4` archives, reads/writes, unpacks zip. `File.h/.cpp` contains the `idFile` streams themselves (memory, OS files, `.pk4` entries, network messages). |
 | `KeyInput.h/.cpp` | Converting keys/mouse into engine actions (`_forward`, `_attack`, …). |
 | `UsercmdGen.h/.cpp` | Turns the state of the keys into a `usercmd_t` — the "player command" for one tick. |
 | `DeclManager.h/.cpp`, `Decl*.cpp` | The declaration manager: materials, models, sounds, `entityDef`, tables, effects. |
@@ -29,7 +29,7 @@ Imagine that `framework` is the **building manager** of the engine. It doesn't p
 | `Common.cpp` | Starting and stopping the whole engine, error handling, system calls. |
 | `BuildDefines.h`, `BuildVersion.h` | Build settings and the version number. |
 | `Compressor.h/.cpp` | Packing/unpacking data (used for network packets and demos). |
-| `DemoFile.h`, `DemoChecksum.h`, `EditField.h` | Recording/playback of demos, checksums, edit fields. |
+| `DemoFile.h/.cpp`, `DemoChecksum.h`, `EditField.h/.cpp` | Recording/playback of demos, checksums, the one-line edit field (cursor, clipboard, `Tab` autocompletion). |
 | `async/` | Network code (client, server, message channels, server discovery). Hardly used in single-player, but needed for multiplayer. |
 | `Licensee.h` | Licensee/publisher information. |
 
@@ -62,5 +62,8 @@ Imagine that `framework` is the **building manager** of the engine. It doesn't p
 - `neo/framework/Console.cpp` — console implementation: ring buffer of text lines (character + color), input edit field with history, drawing as a panel/notification overlay, forwarding commands to `CmdSystem` (batch 2).
 - `neo/framework/KeyInput.cpp` — key input layer implementation: key-name table, bindings, cached `usercmd` actions, cheat detection, `bind`/`unbind` commands (batch 2).
 - `neo/framework/UsercmdGen.cpp` — player command generator: asynchronous keyboard/mouse/joystick sampling, `usercmd_t` ring buffer, movement/buttons/impulses (batch 2).
+- `neo/framework/File.h`, `neo/framework/File.cpp` — file streams: the abstract `idFile`, memory buffers (`idFile_Memory`), network messages (`idFile_BitMsg`), OS files (`idFile_Permanent`) and `.pk4` entries (`idFile_InZip`), plus portable typed `Read*`/`Write*` helpers (batch 3).
+- `neo/framework/EditField.h`, `neo/framework/EditField.cpp` — one-line edit field: cursor, scrolling, clipboard paste, `Tab` completion of commands and cvars, blinking cursor drawing (batch 3).
+- `neo/framework/DeclManager.h` — declaration manager interface: `declType_t` kinds, registering types and folders, finding/reloading declarations, `list*`/`print*` commands (batch 3).
 
 The remaining files (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, `Session_menu.cpp`, etc.) are planned for the next batches.
