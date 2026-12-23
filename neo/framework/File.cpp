@@ -67,7 +67,7 @@ If you have questions concerning this license or the applicable additional terms
 //      VPrintf and WriteFloatString (4096 bytes; longer text is truncated).
 // [RU] MAX_PRINT_MSG: размер временного текстового буфера для idFile::Printf,
 //      VPrintf и WriteFloatString (4096 байт; более длинный текст обрезается).
-#define	MAX_PRINT_MSG			4096
+#define	MAX_PRINT_MSG		4096
 
 /*
 =================

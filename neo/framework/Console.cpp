@@ -538,7 +538,7 @@ float SCR_DrawSoundDecoders( float y ) {
 	while( ( index = soundSystem->GetSoundDecoderInfo( index, decoderInfo ) ) != -1 ) {
 		// [EN] localTime: samples played since the decoder started; sampleTime: samples per channel in the sound.
 	// [RU] localTime: сэмплов проиграно с запуска декодера; sampleTime: сэмплов на канал в звуке.
-	int localTime = decoderInfo.current44kHzTime - decoderInfo.start44kHzTime;
+		int localTime = decoderInfo.current44kHzTime - decoderInfo.start44kHzTime;
 		int sampleTime = decoderInfo.num44kHzSamples / decoderInfo.numChannels;
 		int percent;
 		if ( localTime > sampleTime ) {
@@ -1373,7 +1373,7 @@ void idConsoleLocal::Print( const char *txt ) {
 	while ( (c = *(const unsigned char*)txt) != 0 ) {
 			// [EN] IsColor: true when txt starts with '^' + digit; skip both characters and switch color.
 		// [RU] IsColor: истинно, когда txt начинается с '^' + цифры; пропускаем оба символа и меняем цвет.
-	if ( idStr::IsColor( txt ) ) {
+		if ( idStr::IsColor( txt ) ) {
 			if ( *(txt+1) == C_COLOR_DEFAULT ) {
 				color = idStr::ColorIndex( C_COLOR_CYAN );
 			} else {
@@ -1435,7 +1435,8 @@ void idConsoleLocal::Print( const char *txt ) {
 				}
 				break;
 		}
-	}	// [EN] Refresh the timestamp of the current line so the transparent overlay keeps showing it.
+	}
+	// [EN] Refresh the timestamp of the current line so the transparent overlay keeps showing it.
 	// [RU] Обновляем метку времени текущей строки, чтобы прозрачная подсказка продолжала её показывать.
 	// mark time for transparent overlay
 	if ( current >= 0 ) {

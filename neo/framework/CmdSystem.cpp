@@ -200,9 +200,10 @@ private:
 	void					InsertCommandText( const char *text );
 	// [EN] AppendCommandText: appends text to the END of the buffer without adding a newline.
 	// [RU] AppendCommandText: дописывает текст в КОНЕЦ буфера, не добавляя перевод строки.
-	void					AppendCommandText( const char *text );	// [EN] ListByFlags: shared implementation of listCmds-style commands.
+	void					AppendCommandText( const char *text );
+	// [EN] ListByFlags: shared implementation of listCmds-style commands.
 	// [RU] ListByFlags: общая реализация команд вида listCmds.
-	static void			ListByFlags( const idCmdArgs &args, cmdFlags_t flags );
+	static void				ListByFlags( const idCmdArgs &args, cmdFlags_t flags );
 	static void				List_f( const idCmdArgs &args );
 	static void				SystemList_f( const idCmdArgs &args );
 	static void				RendererList_f( const idCmdArgs &args );
@@ -837,7 +838,8 @@ void idCmdSystemLocal::ExecuteTokenizedString( const idCmdArgs &args ) {
 	// check registered command functions	
 	for ( prev = &commands; *prev; prev = &cmd->next ) {
 		cmd = *prev;
-		if ( idStr::Icmp( args.Argv( 0 ), cmd->name ) == 0 ) {	// [EN] Move-to-front: unlink cmd from its place (*prev = cmd->next) and put it at the head.
+		if ( idStr::Icmp( args.Argv( 0 ), cmd->name ) == 0 ) {
+	// [EN] Move-to-front: unlink cmd from its place (*prev = cmd->next) and put it at the head.
 	// [RU] Move-to-front: отцепляем cmd с текущего места (*prev = cmd->next) и ставим в голову.
 	// rearrange the links so that the command will be
 	// near the head of the list next time it is used
@@ -1210,14 +1212,15 @@ void idCmdSystemLocal::ArgCompletion_FolderExtension( const idCmdArgs &args, voi
 		// list folders
 		names = fileSystem->ListFiles( path, "/", true, true );
 		for ( i = 0; i < names->GetNumFiles(); i++ ) {
-			idStr name = names->GetFile( i );				// [EN] Strip removes the prefix/suffix repeatedly; folders get a trailing '/', files do not.
+			idStr name = names->GetFile( i );
+				// [EN] Strip removes the prefix/suffix repeatedly; folders get a trailing '/', files do not.
 				// [RU] Strip убирает префикс/суффикс повторно; папки получают '/' в конце, файлы — нет.
-				if ( stripFolder ) {
-					name.Strip( folder );
-				} else {
-					name.Strip( "/" );
-				}
-				name = args.Argv( 0 ) + ( " " + name ) + "/";
+			if ( stripFolder ) {
+				name.Strip( folder );
+			} else {
+				name.Strip( "/" );
+			}
+			name = args.Argv( 0 ) + ( " " + name ) + "/";
 			completionParms.Append( name );
 		}
 		fileSystem->FreeFileList( names );

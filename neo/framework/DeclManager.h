@@ -247,182 +247,182 @@ public:
 [RU] Деструктор.
 ====================
 */
-virtual 				~idDeclBase() {};
+	virtual 				~idDeclBase() {};
 	/*
 ====================
 [EN] GetName: declaration name as written in its header (canonical form, e.g. a material path).
 [RU] GetName: имя декларации из её заголовка (каноническая форма, например путь материала).
 ====================
 */
-virtual const char *	GetName( void ) const = 0;
+	virtual const char *	GetName( void ) const = 0;
 	/*
 ====================
 [EN] GetType: declaration type (one of declType_t).
 [RU] GetType: тип декларации (одно из значений declType_t).
 ====================
 */
-virtual declType_t		GetType( void ) const = 0;
+	virtual declType_t		GetType( void ) const = 0;
 	/*
 ====================
 [EN] GetState: current parse state (DS_UNPARSED, DS_DEFAULTED, DS_PARSED).
 [RU] GetState: текущее состояние разбора (DS_UNPARSED, DS_DEFAULTED, DS_PARSED).
 ====================
 */
-virtual declState_t	GetState( void ) const = 0;
+	virtual declState_t		GetState( void ) const = 0;
 	/*
 ====================
 [EN] IsImplicit: true when the decl lives in the implicit declarations file (auto-created default or SetDefaultText), i.e. it has no own text in a mod file.
 [RU] IsImplicit: true, если декларация лежит в файле неявных деклараций (автосозданное умолчание или SetDefaultText), то есть у неё нет собственного текста в файле мода.
 ====================
 */
-virtual bool			IsImplicit( void ) const = 0;
+	virtual bool			IsImplicit( void ) const = 0;
 	/*
 ====================
 [EN] IsValid: true when the state is not DS_UNPARSED (the decl body is available or defaulted).
 [RU] IsValid: true, если состояние не DS_UNPARSED (тело декларации доступно или заменено умолчанием).
 ====================
 */
-virtual bool			IsValid( void ) const = 0;
+	virtual bool			IsValid( void ) const = 0;
 	/*
 ====================
 [EN] Invalidate: sets the state back to DS_UNPARSED so the next use re-parses the source text (used by decl editors to undo changes).
 [RU] Invalidate: возвращает состояние в DS_UNPARSED, чтобы следующее обращение заново разобрало исходный текст (используется редакторами деклараций для отмены изменений).
 ====================
 */
-virtual void			Invalidate( void ) = 0;
+	virtual void			Invalidate( void ) = 0;
 	/*
 ====================
 [EN] Reload: re-parses the declaration (used when its source file changes on disk).
 [RU] Reload: заново разбирает декларацию (когда её файл-источник изменился на диске).
 ====================
 */
-virtual void			Reload( void ) = 0;
+	virtual void			Reload( void ) = 0;
 	/*
 ====================
 [EN] EnsureNotPurged: if the parsed data was purged (for example at level start), parses it again so an old pointer is safe to use.
 [RU] EnsureNotPurged: если разобранные данные были сброшены (например, в начале уровня), разбирает декларацию заново, чтобы старый указатель снова был безопасен.
 ====================
 */
-virtual void			EnsureNotPurged( void ) = 0;
+	virtual void			EnsureNotPurged( void ) = 0;
 	/*
 ====================
 [EN] Index: index of the declaration in the list of its type (stable for the engine lifetime).
 [RU] Index: индекс декларации в списке её типа (стабилен всё время работы движка).
 ====================
 */
-virtual int				Index( void ) const = 0;
+	virtual int				Index( void ) const = 0;
 	/*
 ====================
 [EN] GetLineNum: line number in the source file where the declaration starts.
 [RU] GetLineNum: номер строки в файле-источнике, где начинается декларация.
 ====================
 */
-virtual int				GetLineNum( void ) const = 0;
+	virtual int				GetLineNum( void ) const = 0;
 	/*
 ====================
 [EN] GetFileName: virtual file name that contains the declaration.
 [RU] GetFileName: виртуальное имя файла, содержащего декларацию.
 ====================
 */
-virtual const char *	GetFileName( void ) const = 0;
+	virtual const char *	GetFileName( void ) const = 0;
 	/*
 ====================
 [EN] GetText: copies the full declaration text (header and body) into a caller buffer; the buffer must be at least GetTextLength()+1 bytes.
 [RU] GetText: копирует полный текст декларации (заголовок и тело) в буфер вызывающего; буфер должен быть не меньше GetTextLength()+1 байт.
 ====================
 */
-virtual void			GetText( char *text ) const = 0;
+	virtual void			GetText( char *text ) const = 0;
 	/*
 ====================
 [EN] GetTextLength: length of the declaration text in characters.
 [RU] GetTextLength: длина текста декларации в символах.
 ====================
 */
-virtual int				GetTextLength( void ) const = 0;
+	virtual int				GetTextLength( void ) const = 0;
 	/*
 ====================
 [EN] SetText: replaces the declaration text without saving it to disk (used by editors before Reparse/ReplaceSourceFileText).
 [RU] SetText: заменяет текст декларации без записи на диск (используется редакторами перед повторным разбором/записью в файл).
 ====================
 */
-virtual void			SetText( const char *text ) = 0;
+	virtual void			SetText( const char *text ) = 0;
 	/*
 ====================
 [EN] ReplaceSourceFileText: writes the current declaration text back into its source file (editor support; returns false on failure).
 [RU] ReplaceSourceFileText: записывает текущий текст декларации обратно в файл-источник (поддержка редакторов; false при ошибке).
 ====================
 */
-virtual bool			ReplaceSourceFileText( void ) = 0;
+	virtual bool			ReplaceSourceFileText( void ) = 0;
 	/*
 ====================
 [EN] SourceFileChanged: true when the source file on disk has a different timestamp/size than when it was loaded.
 [RU] SourceFileChanged: true, если файл-источник на диске имеет другое время/размер, чем при загрузке.
 ====================
 */
-virtual bool			SourceFileChanged( void ) const = 0;
+	virtual bool			SourceFileChanged( void ) const = 0;
 	/*
 ====================
 [EN] MakeDefault: marks the decl as DS_DEFAULTED, frees its data and parses the default definition returned by DefaultDefinition(); used when a decl is missing or fails to parse.
 [RU] MakeDefault: помечает декларацию как DS_DEFAULTED, освобождает её данные и разбирает определение по умолчанию из DefaultDefinition(); используется, когда декларация отсутствует или не разобралась.
 ====================
 */
-virtual void			MakeDefault( void ) = 0;
+	virtual void			MakeDefault( void ) = 0;
 	/*
 ====================
 [EN] EverReferenced: true if the game has looked up this declaration at least once since startup.
 [RU] EverReferenced: true, если игра хотя бы раз обращалась к декларации с момента запуска.
 ====================
 */
-virtual bool			EverReferenced( void ) const = 0;
+	virtual bool			EverReferenced( void ) const = 0;
 	/*
 ====================
 [EN] SetDefaultText: overridden by decl types that can generate a default text from the name (for example a material falling back to a texture of the same name); returns true if text was generated.
 [RU] SetDefaultText: переопределяется типами, умеющими сгенерировать текст по умолчанию из имени (например, материал, откатывающийся к текстуре с тем же именем); возвращает true, если текст сгенерирован.
 ====================
 */
-virtual bool			SetDefaultText( void ) = 0;
+	virtual bool			SetDefaultText( void ) = 0;
 	/*
 ====================
 [EN] DefaultDefinition: returns a minimal valid text for this decl type (starts with '{' and ends with '}'); the base default is "{ }".
 [RU] DefaultDefinition: возвращает минимальный корректный текст для этого типа декларации (начинается с '{' и заканчивается '}'); базовое значение — "{ }".
 ====================
 */
-virtual const char *	DefaultDefinition( void ) const = 0;
+	virtual const char *	DefaultDefinition( void ) const = 0;
 	/*
 ====================
 [EN] Parse: parses the declaration body (the manager passes text after the type, name and opening brace) and loads any referenced media; returns false if the subclass called MakeDefault() because of errors.
 [RU] Parse: разбирает тело декларации (менеджер передаёт текст после типа, имени и открывающей скобки) и загружает упомянутые ресурсы; возвращает false, если подкласс вызвал MakeDefault() из-за ошибок.
 ====================
 */
-virtual bool			Parse( const char *text, const int textLength ) = 0;
+	virtual bool			Parse( const char *text, const int textLength ) = 0;
 	/*
 ====================
 [EN] FreeData: releases everything the parsed declaration owns; always called before a new Parse(), and the constructor must leave the object safe for an immediate FreeData().
 [RU] FreeData: освобождает всё, чем владеет разобранная декларация; всегда вызывается перед новым Parse(), а конструктор должен оставлять объект безопасным для немедленного FreeData().
 ====================
 */
-virtual void			FreeData( void ) = 0;
+	virtual void			FreeData( void ) = 0;
 	/*
 ====================
 [EN] Size: memory used by the parsed declaration data in bytes (statistics).
 [RU] Size: память, занятая разобранными данными декларации, в байтах (статистика).
 ====================
 */
-virtual size_t			Size( void ) const = 0;
+	virtual size_t			Size( void ) const = 0;
 	/*
 ====================
 [EN] List: prints a short one-line summary (name) for the list* console commands; subclasses may print more fields.
 [RU] List: печатает краткую строку (имя) для консольных команд list*; подклассы могут печатать больше полей.
 ====================
 */
-virtual void			List( void ) const = 0;
+	virtual void			List( void ) const = 0;
 	/*
 ====================
 [EN] Print: prints detailed contents for the print* console commands (the manager has already printed the common header).
 [RU] Print: печатает подробное содержимое для консольных команд print* (общий заголовок менеджер уже напечатал).
 ====================
 */
-virtual void			Print( void ) const = 0;
+	virtual void			Print( void ) const = 0;
 };
 
 
@@ -456,14 +456,14 @@ public:
 [RU] idDecl: конструктор; base равен NULL, пока менеджер не свяжет объект со своим idDeclBase.
 ====================
 */
-idDecl( void ) { base = NULL; }
+							idDecl( void ) { base = NULL; }
 	/*
 ====================
 [EN] ~idDecl: virtual destructor.
 [RU] ~idDecl: виртуальный деструктор.
 ====================
 */
-virtual 				~idDecl( void ) {};
+	virtual 				~idDecl( void ) {};
 
 							// Returns the name of the decl.
 	/*
@@ -472,7 +472,7 @@ virtual 				~idDecl( void ) {};
 [RU] GetName: имя декларации (пересылка в base).
 ====================
 */
-const char *			GetName( void ) const { return base->GetName(); }
+	const char *			GetName( void ) const { return base->GetName(); }
 
 							// Returns the decl type.
 	/*
@@ -481,7 +481,7 @@ const char *			GetName( void ) const { return base->GetName(); }
 [RU] GetType: тип декларации (пересылка в base).
 ====================
 */
-declType_t				GetType( void ) const { return base->GetType(); }
+	declType_t				GetType( void ) const { return base->GetType(); }
 
 							// Returns the decl state which is usefull for finding out if a decl defaulted.
 	/*
@@ -490,7 +490,7 @@ declType_t				GetType( void ) const { return base->GetType(); }
 [RU] GetState: состояние разбора — помогает понять, заменена ли декларация умолчанием.
 ====================
 */
-declState_t				GetState( void ) const { return base->GetState(); }
+	declState_t				GetState( void ) const { return base->GetState(); }
 
 							// Returns true if the decl was defaulted or the text was created with a call to SetDefaultText.
 	/*
@@ -499,7 +499,7 @@ declState_t				GetState( void ) const { return base->GetState(); }
 [RU] IsImplicit: true, если декларация заменена умолчанием или её текст создан через SetDefaultText.
 ====================
 */
-bool					IsImplicit( void ) const { return base->IsImplicit(); }
+	bool					IsImplicit( void ) const { return base->IsImplicit(); }
 
 							// The only way non-manager code can have an invalid decl is if the *ByIndex()
 							// call was used with forceParse = false to walk the lists to look at names
@@ -510,7 +510,7 @@ bool					IsImplicit( void ) const { return base->IsImplicit(); }
 [RU] IsValid: false только для декларации из *ByIndex(forceParse = false), которая ещё не разбиралась; обычный поиск всегда возвращает валидные декларации.
 ====================
 */
-bool					IsValid( void ) const { return base->IsValid(); }
+	bool					IsValid( void ) const { return base->IsValid(); }
 
 							// Sets state back to unparsed.
 							// Used by decl editors to undo any changes to the decl.
@@ -520,7 +520,7 @@ bool					IsValid( void ) const { return base->IsValid(); }
 [RU] Invalidate: возвращает состояние в «не разобрано», чтобы редакторы могли отменить изменения.
 ====================
 */
-void					Invalidate( void ) { base->Invalidate(); }
+	void					Invalidate( void ) { base->Invalidate(); }
 
 							// if a pointer might possible be stale from a previous level,
 							// call this to have it re-parsed
@@ -530,7 +530,7 @@ void					Invalidate( void ) { base->Invalidate(); }
 [RU] EnsureNotPurged: вызовите, если указатель мог устареть с прошлого уровня; заново разбирает декларацию, если её данные были сброшены.
 ====================
 */
-void					EnsureNotPurged( void ) { base->EnsureNotPurged(); }
+	void					EnsureNotPurged( void ) { base->EnsureNotPurged(); }
 
 							// Returns the index in the per-type list.
 	/*
@@ -539,7 +539,7 @@ void					EnsureNotPurged( void ) { base->EnsureNotPurged(); }
 [RU] Index: индекс декларации в списке её типа (постоянен всё время работы движка).
 ====================
 */
-int						Index( void ) const { return base->Index(); }
+	int						Index( void ) const { return base->Index(); }
 
 							// Returns the line number the decl starts.
 	/*
@@ -548,7 +548,7 @@ int						Index( void ) const { return base->Index(); }
 [RU] GetLineNum: номер строки, где начинается декларация в файле-источнике.
 ====================
 */
-int						GetLineNum( void ) const { return base->GetLineNum(); }
+	int						GetLineNum( void ) const { return base->GetLineNum(); }
 
 							// Returns the name of the file in which the decl is defined.
 	/*
@@ -557,7 +557,7 @@ int						GetLineNum( void ) const { return base->GetLineNum(); }
 [RU] GetFileName: имя файла, в котором определена декларация.
 ====================
 */
-const char *			GetFileName( void ) const { return base->GetFileName(); }
+	const char *			GetFileName( void ) const { return base->GetFileName(); }
 
 							// Returns the decl text.
 	/*
@@ -566,7 +566,7 @@ const char *			GetFileName( void ) const { return base->GetFileName(); }
 [RU] GetText: копирует текст декларации в буфер вызывающего.
 ====================
 */
-void					GetText( char *text ) const { base->GetText( text ); }
+	void					GetText( char *text ) const { base->GetText( text ); }
 
 							// Returns the length of the decl text.
 	/*
@@ -575,7 +575,7 @@ void					GetText( char *text ) const { base->GetText( text ); }
 [RU] GetTextLength: длина текста декларации в символах.
 ====================
 */
-int						GetTextLength( void ) const { return base->GetTextLength(); }
+	int						GetTextLength( void ) const { return base->GetTextLength(); }
 
 							// Sets new decl text.
 	/*
@@ -584,7 +584,7 @@ int						GetTextLength( void ) const { return base->GetTextLength(); }
 [RU] SetText: заменяет текст декларации (для редакторов).
 ====================
 */
-void					SetText( const char *text ) { base->SetText( text ); }
+	void					SetText( const char *text ) { base->SetText( text ); }
 
 							// Saves out new text for the decl.
 							// Used by decl editors to replace the decl text in the source file.
@@ -594,7 +594,7 @@ void					SetText( const char *text ) { base->SetText( text ); }
 [RU] ReplaceSourceFileText: сохраняет новый текст обратно в файл-источник (для редакторов).
 ====================
 */
-bool					ReplaceSourceFileText( void ) { return base->ReplaceSourceFileText(); }
+	bool					ReplaceSourceFileText( void ) { return base->ReplaceSourceFileText(); }
 
 							// Returns true if the source file changed since it was loaded and parsed.
 	/*
@@ -603,7 +603,7 @@ bool					ReplaceSourceFileText( void ) { return base->ReplaceSourceFileText(); }
 [RU] SourceFileChanged: true, если файл-источник изменился на диске с момента загрузки.
 ====================
 */
-bool					SourceFileChanged( void ) const { return base->SourceFileChanged(); }
+	bool					SourceFileChanged( void ) const { return base->SourceFileChanged(); }
 
 							// Frees data and makes the decl a default.
 	/*
@@ -612,7 +612,7 @@ bool					SourceFileChanged( void ) const { return base->SourceFileChanged(); }
 [RU] MakeDefault: освобождает данные и разбирает определение по умолчанию, помечая декларацию DS_DEFAULTED.
 ====================
 */
-void					MakeDefault( void ) { base->MakeDefault(); }
+	void					MakeDefault( void ) { base->MakeDefault(); }
 
 							// Returns true if the decl was ever referenced.
 	/*
@@ -621,7 +621,7 @@ void					MakeDefault( void ) { base->MakeDefault(); }
 [RU] EverReferenced: true, если к декларации хоть раз обращались.
 ====================
 */
-bool					EverReferenced( void ) const { return base->EverReferenced(); }
+	bool					EverReferenced( void ) const { return base->EverReferenced(); }
 
 public:
 							// Sets textSource to a default text if necessary.
@@ -634,7 +634,7 @@ public:
 [RU] SetDefaultText: виртуальный хук; подклассы могут сгенерировать текст по умолчанию из имени. Возвращает true, если текст задан.
 ====================
 */
-virtual bool			SetDefaultText( void ) { return base->SetDefaultText(); }
+	virtual bool			SetDefaultText( void ) { return base->SetDefaultText(); }
 
 							// Each declaration type must have a default string that it is guaranteed
 							// to parse acceptably. When a decl is not explicitly found, is purged, or
@@ -647,7 +647,7 @@ virtual bool			SetDefaultText( void ) { return base->SetDefaultText(); }
 [RU] DefaultDefinition: виртуальный хук, возвращающий текст по умолчанию для этого типа (база: "{ }"); должен разбираться без ошибок.
 ====================
 */
-virtual const char *	DefaultDefinition( void ) const { return base->DefaultDefinition(); }
+	virtual const char *	DefaultDefinition( void ) const { return base->DefaultDefinition(); }
 
 							// The manager will have already parsed past the type, name and opening brace.
 							// All necessary media will be touched before return.
@@ -660,7 +660,7 @@ virtual const char *	DefaultDefinition( void ) const { return base->DefaultDefin
 [RU] Parse: виртуальный хук разбора тела декларации; FreeData() уже вызван, при ошибках метод может сам вызвать MakeDefault().
 ====================
 */
-virtual bool			Parse( const char *text, const int textLength ) { return base->Parse( text, textLength ); }
+	virtual bool			Parse( const char *text, const int textLength ) { return base->Parse( text, textLength ); }
 
 							// Frees any pointers held by the subclass. This may be called before
 							// any Parse(), so the constructor must have set sane values. The decl will be
@@ -672,7 +672,7 @@ virtual bool			Parse( const char *text, const int textLength ) { return base->Pa
 [RU] FreeData: виртуальный хук освобождения всех данных подкласса; должен быть безопасен сразу после конструктора.
 ====================
 */
-virtual void			FreeData( void ) { base->FreeData(); }
+	virtual void			FreeData( void ) { base->FreeData(); }
 
 							// Returns the size of the decl in memory.
 	/*
@@ -681,7 +681,7 @@ virtual void			FreeData( void ) { base->FreeData(); }
 [RU] Size: виртуальный хук, возвращающий занятую разобранными данными память в байтах.
 ====================
 */
-virtual size_t			Size( void ) const { return base->Size(); }
+	virtual size_t			Size( void ) const { return base->Size(); }
 
 							// If this isn't overridden, it will just print the decl name.
 							// The manager will have printed 7 characters on the line already,
@@ -692,7 +692,7 @@ virtual size_t			Size( void ) const { return base->Size(); }
 [RU] List: виртуальный хук печати краткой строки (база печатает только имя; маркер ссылки и индекс менеджер уже напечатал).
 ====================
 */
-virtual void			List( void ) const { base->List(); }
+	virtual void			List( void ) const { base->List(); }
 
 							// The print function will already have dumped the text source
 							// and common data, subclasses can override this to dump more
@@ -703,7 +703,7 @@ virtual void			List( void ) const { base->List(); }
 [RU] Print: виртуальный хук печати подробного содержимого после того, как менеджер вывел общий заголовок.
 ====================
 */
-virtual void			Print( void ) const { base->Print(); }
+	virtual void			Print( void ) const { base->Print(); }
 
 public:
 	// [EN] base: manager-side bookkeeping object (idDeclBase) that owns name/type/text/state/index for this decl.
@@ -763,14 +763,14 @@ public:
 [RU] Init: запускает менеджер деклараций (готовит неявные декларации и встроенные настройки).
 ====================
 */
-virtual void			Init( void ) = 0;
+	virtual void			Init( void ) = 0;
 	/*
 ====================
 [EN] Shutdown: frees all decl files, declaration objects and lists.
 [RU] Shutdown: освобождает все файлы деклараций, объекты деклараций и списки.
 ====================
 */
-virtual void			Shutdown( void ) = 0;
+	virtual void			Shutdown( void ) = 0;
 	/*
 ====================
 [EN] Reload: reloads every loaded declaration file. With force == false only files whose timestamp/size changed (or that are already marked modified) are re-read; with force == true all files are re-parsed.
@@ -778,7 +778,7 @@ virtual void			Shutdown( void ) = 0;
 @param force [EN] True to re-parse everything even if unchanged. [RU] true — разобрать всё заново, даже если файлы не менялись.
 ====================
 */
-virtual void			Reload( bool force ) = 0;
+	virtual void			Reload( bool force ) = 0;
 
 	/*
 ====================
@@ -786,14 +786,14 @@ virtual void			Reload( bool force ) = 0;
 [RU] BeginLevelLoad: вызывается игрой перед загрузкой уровня. Помечает, что идёт загрузка уровня, и сбрасывает разобранные данные всех деклараций (кроме разобранных вне загрузки уровней, например материалов меню); следующий Find* разберёт их заново, что позволяет освободить медиа предыдущего уровня.
 ====================
 */
-virtual void			BeginLevelLoad() = 0;
+	virtual void			BeginLevelLoad() = 0;
 	/*
 ====================
 [EN] EndLevelLoad: called after the level finishes loading. Clears the "inside level load" flag; media managers (images, models, sounds) use this point to free unreferenced assets.
 [RU] EndLevelLoad: вызывается после окончания загрузки уровня. Снимает флаг «идёт загрузка уровня»; менеджеры медиа (картинки, модели, звуки) в этот момент освобождают неиспользуемые ресурсы.
 ====================
 */
-virtual void			EndLevelLoad() = 0;
+	virtual void			EndLevelLoad() = 0;
 
 							// Registers a new decl type.
 	/*
@@ -805,7 +805,7 @@ virtual void			EndLevelLoad() = 0;
 @param allocator [EN] Function returning new idDecl subclass instance. [RU] Функция, возвращающая новый экземпляр подкласса idDecl.
 ====================
 */
-virtual void			RegisterDeclType( const char *typeName, declType_t type, idDecl *(*allocator)( void ) ) = 0;
+	virtual void			RegisterDeclType( const char *typeName, declType_t type, idDecl *(*allocator)( void ) ) = 0;
 
 							// Registers a new folder with decl files.
 	/*
@@ -817,7 +817,7 @@ virtual void			RegisterDeclType( const char *typeName, declType_t type, idDecl *
 @param defaultType [EN] declType_t used for files whose first keyword does not name another registered type. [RU] declType_t для файлов, чьё первое слово не является другим зарегистрированным типом.
 ====================
 */
-virtual void			RegisterDeclFolder( const char *folder, const char *extension, declType_t defaultType ) = 0;
+	virtual void			RegisterDeclFolder( const char *folder, const char *extension, declType_t defaultType ) = 0;
 
 							// Returns a checksum for all loaded decl text.
 	/*
@@ -827,7 +827,7 @@ virtual void			RegisterDeclFolder( const char *folder, const char *extension, de
 @return [EN] Checksum value. [RU] Значение контрольной суммы.
 ====================
 */
-virtual int				GetChecksum( void ) const = 0;
+	virtual int				GetChecksum( void ) const = 0;
 
 							// Returns the number of decl types.
 	/*
@@ -837,7 +837,7 @@ virtual int				GetChecksum( void ) const = 0;
 @return [EN] Type count. [RU] Количество типов.
 ====================
 */
-virtual int				GetNumDeclTypes( void ) const = 0;
+	virtual int				GetNumDeclTypes( void ) const = 0;
 
 							// Returns the type name for a decl type.
 	/*
@@ -848,7 +848,7 @@ virtual int				GetNumDeclTypes( void ) const = 0;
 @return [EN] Type name string. [RU] Строка имени типа.
 ====================
 */
-virtual const char *	GetDeclNameFromType( declType_t type ) const = 0;
+	virtual const char *	GetDeclNameFromType( declType_t type ) const = 0;
 
 							// Returns the decl type for a type name.
 	/*
@@ -859,7 +859,7 @@ virtual const char *	GetDeclNameFromType( declType_t type ) const = 0;
 @return [EN] Matching declType_t or DECL_MAX_TYPES. [RU] Найденный declType_t или DECL_MAX_TYPES.
 ====================
 */
-virtual declType_t		GetDeclTypeFromName( const char *typeName ) const = 0;
+	virtual declType_t		GetDeclTypeFromName( const char *typeName ) const = 0;
 
 							// If makeDefault is true, a default decl of appropriate type will be created
 							// if an explicit one isn't found. If makeDefault is false, NULL will be returned
@@ -874,7 +874,7 @@ virtual declType_t		GetDeclTypeFromName( const char *typeName ) const = 0;
 @return [EN] Pointer to the decl (never NULL if makeDefault), or NULL. [RU] Указатель на декларацию (никогда не NULL при makeDefault) или NULL.
 ====================
 */
-virtual const idDecl *	FindType( declType_t type, const char *name, bool makeDefault = true ) = 0;
+	virtual const idDecl *	FindType( declType_t type, const char *name, bool makeDefault = true ) = 0;
 
 	/*
 ====================
@@ -886,7 +886,7 @@ virtual const idDecl *	FindType( declType_t type, const char *name, bool makeDef
 @return [EN] Pointer to the decl or NULL. [RU] Указатель на декларацию или NULL.
 ====================
 */
-virtual const idDecl*	FindDeclWithoutParsing( declType_t type, const char *name, bool makeDefault = true ) = 0;
+	virtual const idDecl*	FindDeclWithoutParsing( declType_t type, const char *name, bool makeDefault = true ) = 0;
 
 	/*
 ====================
@@ -896,7 +896,7 @@ virtual const idDecl*	FindDeclWithoutParsing( declType_t type, const char *name,
 @param force [EN] True to force re-parsing. [RU] true — принудительно переразобрать.
 ====================
 */
-virtual void			ReloadFile( const char* filename, bool force ) = 0;
+	virtual void			ReloadFile( const char* filename, bool force ) = 0;
 
 							// Returns the number of decls of the given type.
 	/*
@@ -907,7 +907,7 @@ virtual void			ReloadFile( const char* filename, bool force ) = 0;
 @return [EN] Count of decls. [RU] Количество деклараций.
 ====================
 */
-virtual int				GetNumDecls( declType_t type ) = 0;
+	virtual int				GetNumDecls( declType_t type ) = 0;
 
 							// The complete lists of decls can be walked to populate editor browsers.
 							// If forceParse is set false, you can get the decl to check name / filename / etc.
@@ -922,7 +922,7 @@ virtual int				GetNumDecls( declType_t type ) = 0;
 @return [EN] Pointer to the decl. [RU] Указатель на декларацию.
 ====================
 */
-virtual const idDecl *	DeclByIndex( declType_t type, int index, bool forceParse = true ) = 0;
+	virtual const idDecl *	DeclByIndex( declType_t type, int index, bool forceParse = true ) = 0;
 
 							// List and print decls.
 	/*
@@ -933,7 +933,7 @@ virtual const idDecl *	DeclByIndex( declType_t type, int index, bool forceParse 
 @param type [EN] Decl type to list. [RU] Тип деклараций для вывода.
 ====================
 */
-virtual void			ListType( const idCmdArgs &args, declType_t type ) = 0;
+	virtual void			ListType( const idCmdArgs &args, declType_t type ) = 0;
 	/*
 ====================
 [EN] PrintType: implements the print* console commands: prints the declaration named args[1] (common header plus detailed Print()); prints usage when the name is missing and a message when the decl is not found.
@@ -942,7 +942,7 @@ virtual void			ListType( const idCmdArgs &args, declType_t type ) = 0;
 @param type [EN] Decl type to print. [RU] Тип деклараций для печати.
 ====================
 */
-virtual void			PrintType( const idCmdArgs &args, declType_t type ) = 0;
+	virtual void			PrintType( const idCmdArgs &args, declType_t type ) = 0;
 
 							// Creates a new default decl of the given type with the given name in
 							// the given file used by editors to create a new decls.
@@ -956,7 +956,7 @@ virtual void			PrintType( const idCmdArgs &args, declType_t type ) = 0;
 @return [EN] New idDecl pointer. [RU] Указатель на новую idDecl.
 ====================
 */
-virtual idDecl *		CreateNewDecl( declType_t type, const char *name, const char *fileName ) = 0;
+	virtual idDecl *		CreateNewDecl( declType_t type, const char *name, const char *fileName ) = 0;
 
 							// BSM - Added for the material editors rename capabilities
 	/*
@@ -969,7 +969,7 @@ virtual idDecl *		CreateNewDecl( declType_t type, const char *name, const char *
 @return [EN] True on success. [RU] true при успехе.
 ====================
 */
-virtual bool			RenameDecl( declType_t type, const char* oldName, const char* newName ) = 0;
+	virtual bool			RenameDecl( declType_t type, const char* oldName, const char* newName ) = 0;
 
 							// When media files are loaded, a reference line can be printed at a
 							// proper indentation if decl_show is set
@@ -981,7 +981,7 @@ virtual bool			RenameDecl( declType_t type, const char* oldName, const char* new
 @param ... [EN] Format arguments. [RU] Аргументы формата.
 ====================
 */
-virtual void			MediaPrint( const char *fmt, ... ) id_attribute((format(printf,2,3))) = 0;
+	virtual void			MediaPrint( const char *fmt, ... ) id_attribute((format(printf,2,3))) = 0;
 
 	/*
 ====================
@@ -990,7 +990,7 @@ virtual void			MediaPrint( const char *fmt, ... ) id_attribute((format(printf,2,
 @param f [EN] Output text file. [RU] Выходной текстовый файл.
 ====================
 */
-virtual void			WritePrecacheCommands( idFile *f ) = 0;
+	virtual void			WritePrecacheCommands( idFile *f ) = 0;
 
 									// Convenience functions for specific types.
 	/*
@@ -1002,7 +1002,7 @@ virtual void			WritePrecacheCommands( idFile *f ) = 0;
 @return [EN] Material pointer or NULL. [RU] Указатель на материал или NULL.
 ====================
 */
-virtual	const idMaterial *		FindMaterial( const char *name, bool makeDefault = true ) = 0;
+	virtual	const idMaterial *		FindMaterial( const char *name, bool makeDefault = true ) = 0;
 	/*
 ====================
 [EN] FindSkin: convenience wrapper for FindType(DECL_SKIN, name, makeDefault).
@@ -1012,7 +1012,7 @@ virtual	const idMaterial *		FindMaterial( const char *name, bool makeDefault = t
 @return [EN] Skin pointer or NULL. [RU] Указатель на скин или NULL.
 ====================
 */
-virtual const idDeclSkin *		FindSkin( const char *name, bool makeDefault = true ) = 0;
+	virtual const idDeclSkin *		FindSkin( const char *name, bool makeDefault = true ) = 0;
 	/*
 ====================
 [EN] FindSound: convenience wrapper for FindType(DECL_SOUND, name, makeDefault).
@@ -1022,7 +1022,7 @@ virtual const idDeclSkin *		FindSkin( const char *name, bool makeDefault = true 
 @return [EN] Sound shader pointer or NULL. [RU] Указатель на звуковой шейдер или NULL.
 ====================
 */
-virtual const idSoundShader *	FindSound( const char *name, bool makeDefault = true ) = 0;
+	virtual const idSoundShader *	FindSound( const char *name, bool makeDefault = true ) = 0;
 
 	/*
 ====================
@@ -1033,7 +1033,7 @@ virtual const idSoundShader *	FindSound( const char *name, bool makeDefault = tr
 @return [EN] Material pointer. [RU] Указатель на материал.
 ====================
 */
-virtual const idMaterial *		MaterialByIndex( int index, bool forceParse = true ) = 0;
+	virtual const idMaterial *		MaterialByIndex( int index, bool forceParse = true ) = 0;
 	/*
 ====================
 [EN] SkinByIndex: typed wrapper for DeclByIndex(DECL_SKIN, index, forceParse).
@@ -1043,7 +1043,7 @@ virtual const idMaterial *		MaterialByIndex( int index, bool forceParse = true )
 @return [EN] Skin pointer. [RU] Указатель на скин.
 ====================
 */
-virtual const idDeclSkin *		SkinByIndex( int index, bool forceParse = true ) = 0;
+	virtual const idDeclSkin *		SkinByIndex( int index, bool forceParse = true ) = 0;
 	/*
 ====================
 [EN] SoundByIndex: typed wrapper for DeclByIndex(DECL_SOUND, index, forceParse).
@@ -1053,7 +1053,7 @@ virtual const idDeclSkin *		SkinByIndex( int index, bool forceParse = true ) = 0
 @return [EN] Sound shader pointer. [RU] Указатель на звуковой шейдер.
 ====================
 */
-virtual const idSoundShader *	SoundByIndex( int index, bool forceParse = true ) = 0;
+	virtual const idSoundShader *	SoundByIndex( int index, bool forceParse = true ) = 0;
 };
 
 // [EN] declManager: global pointer to the single declaration manager (set to

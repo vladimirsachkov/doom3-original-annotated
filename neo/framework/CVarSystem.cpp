@@ -876,14 +876,15 @@ public:
 @param name [EN] Cvar name. [RU] Имя cvar.
 ====================
 */
-	virtual bool			GetCVarBool( const char *name ) const;/*
+	virtual bool			GetCVarBool( const char *name ) const;
+/*
 ====================
 [EN] GetCVarInteger: returns the integer value, or 0 if the cvar does not exist.
 [RU] GetCVarInteger: возвращает целое значение или 0, если cvar не найден.
 @param name [EN] Cvar name. [RU] Имя cvar.
 ====================
 */
-	virtual int			GetCVarInteger( const char *name ) const;
+	virtual int				GetCVarInteger( const char *name ) const;
 /*
 ====================
 [EN] GetCVarFloat: returns the float value, or 0.0f if the cvar does not exist.

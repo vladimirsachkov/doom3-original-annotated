@@ -404,7 +404,7 @@ void idEditField::AutoComplete( void ) {
 
 			// [EN] First Tab on this text: args[0]=command name, rest of the line=arguments so far.
 		// [RU] Первый Tab для этого текста: args[0]=имя команды, остаток строки=уже набранные аргументы.
-if ( !autoComplete.valid ) {
+	if ( !autoComplete.valid ) {
 		args.TokenizeString( buffer, false );
 		idStr::Copynz( autoComplete.completionString, args.Argv( 0 ), sizeof( autoComplete.completionString ) );
 		idStr::Copynz( completionArgString, args.Args(), sizeof( completionArgString ) );
@@ -444,9 +444,10 @@ if ( !autoComplete.valid ) {
 
 			autoComplete = globalAutoComplete;
 
-			idStr::snPrintf( buffer, sizeof( buffer ), "%s", autoComplete.currentMatch );		// [EN] No argument completion found: keep the command and the arguments the user typed.
+			idStr::snPrintf( buffer, sizeof( buffer ), "%s", autoComplete.currentMatch );
+		// [EN] No argument completion found: keep the command and the arguments the user typed.
 		// [RU] Дополнений аргумента нет: оставляем команду и набранные пользователем аргументы.
-		if ( autoComplete.matchCount == 0 ) {
+			if ( autoComplete.matchCount == 0 ) {
 			// no argument matches
 				idStr::Append( buffer, sizeof( buffer ), " " );
 				idStr::Append( buffer, sizeof( buffer ), completionArgString );
@@ -469,10 +470,11 @@ if ( !autoComplete.valid ) {
 		autoComplete.valid = ( autoComplete.matchCount != 1 );
 		SetCursor( autoComplete.length );
 
-		common->Printf( "]%s\n", buffer );	// [EN] Enumerate candidates again, this time printing them (commands and cvars separately).
+		common->Printf( "]%s\n", buffer );
+	// [EN] Enumerate candidates again, this time printing them (commands and cvars separately).
 	// [RU] Перечисляем варианты ещё раз, теперь с печатью (команды и cvar отдельно).
 	// run through again, printing matches
-	globalAutoComplete = autoComplete;
+		globalAutoComplete = autoComplete;
 
 		cmdSystem->CommandCompletion( PrintMatches );
 		cmdSystem->ArgCompletion( autoComplete.completionString, PrintMatches );
