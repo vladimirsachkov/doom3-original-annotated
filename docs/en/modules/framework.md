@@ -21,7 +21,7 @@ Imagine that `framework` is the **building manager** of the engine. It doesn't p
 | `Console.h/.cpp` | The console that slides down on `~`: entering commands, history, autocompletion. |
 | `CmdSystem.h/.cpp` | The registry of console commands: `map`, `god`, `spawn`, `bind`, etc. |
 | `CVarSystem.h/.cpp` | The registry of `cvar`s — settings like `g_gravity`, `r_mode`, `in_mouse`. |
-| `FileSystem.h/.cpp`, `DeclManager.h/.cpp`, `File.h/.cpp`, `Unzip.cpp` | The virtual file system: looks for files in folders and `.pk4` archives, reads/writes, unpacks zip. `File.h/.cpp` contains the `idFile` streams themselves (memory, OS files, `.pk4` entries, network messages). |
+| `FileSystem.h/.cpp`, `DeclManager.h/.cpp`, `File.h/.cpp`, `Unzip.h/.cpp` | The virtual file system: looks for files in folders and `.pk4` archives, reads/writes, unpacks zip. `File.h/.cpp` contains the `idFile` streams themselves (memory, OS files, `.pk4` entries, network messages), `Unzip.h` is the ZIP unpacking API, `FileSystem.h` is the lookup/mod interface. |
 | `KeyInput.h/.cpp` | Converting keys/mouse into engine actions (`_forward`, `_attack`, …). |
 | `UsercmdGen.h/.cpp` | Turns the state of the keys into a `usercmd_t` — the "player command" for one tick. |
 | `DeclManager.h/.cpp`, `Decl*.cpp` | The declaration manager: materials, models, sounds, `entityDef`, tables, effects. |
@@ -65,5 +65,7 @@ Imagine that `framework` is the **building manager** of the engine. It doesn't p
 - `neo/framework/File.h`, `neo/framework/File.cpp` — file streams: the abstract `idFile`, memory buffers (`idFile_Memory`), network messages (`idFile_BitMsg`), OS files (`idFile_Permanent`) and `.pk4` entries (`idFile_InZip`), plus portable typed `Read*`/`Write*` helpers (batch 3).
 - `neo/framework/EditField.h`, `neo/framework/EditField.cpp` — one-line edit field: cursor, scrolling, clipboard paste, `Tab` completion of commands and cvars, blinking cursor drawing (batch 3).
 - `neo/framework/DeclManager.h` — declaration manager interface: `declType_t` kinds, registering types and folders, finding/reloading declarations, `list*`/`print*` commands (batch 3).
+- `neo/framework/Unzip.h` — ZIP (`.pk4`) unpacking API: archive and entry structures, `unzOpen`, directory walking, decompressing reads and CRC checking (batch 3).
+- `neo/framework/FileSystem.h` — the `idFileSystem` virtual file system interface: `fs_*` paths, lookup in folders and `.pk4`, mods (`fs_game`), file read/write/remove, pure mode, map list (batch 3).
 
 The remaining files (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, `Session_menu.cpp`, etc.) are planned for the next batches.

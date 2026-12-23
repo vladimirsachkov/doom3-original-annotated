@@ -21,7 +21,7 @@
 | `Console.h/.cpp` | Консоль, которая выезжает по `~`: ввод команд, история, автодополнение. |
 | `CmdSystem.h/.cpp` | Реестр консольных команд: `map`, `god`, `spawn`, `bind` и т. д. |
 | `CVarSystem.h/.cpp` | Реестр `cvar` — настроек вроде `g_gravity`, `r_mode`, `in_mouse`. |
-| `FileSystem.h/.cpp`, `DeclManager.h/.cpp`, `File.h/.cpp`, `Unzip.cpp` | Виртуальная файловая система: ищет файлы в папках и `.pk4`, читает/пишет, распаковывает zip. `File.h/.cpp` — сами потоки `idFile` (память, файл ОС, запись в `.pk4`, сетевые сообщения). |
+| `FileSystem.h/.cpp`, `DeclManager.h/.cpp`, `File.h/.cpp`, `Unzip.h/.cpp` | Виртуальная файловая система: ищет файлы в папках и `.pk4`, читает/пишет, распаковывает zip. `File.h/.cpp` — сами потоки `idFile` (память, файл ОС, запись в `.pk4`, сетевые сообщения), `Unzip.h` — API распаковки ZIP, `FileSystem.h` — интерфейс поиска и модов. |
 | `KeyInput.h/.cpp` | Преобразование клавиш/мыши в действия движка (`_forward`, `_attack`, …). |
 | `UsercmdGen.h/.cpp` | Превращает состояние клавиш в `usercmd_t` — «команду игрока» на один тик. |
 | `DeclManager.h/.cpp`, `Decl*.cpp` | Менеджер объявлений (деклараций): материалы, модели, звуки, `entityDef`, таблицы, эффекты. |
@@ -65,5 +65,7 @@
 - `neo/framework/File.h`, `neo/framework/File.cpp` — потоки файлов: абстрактный `idFile`, чтение/запись в память (`idFile_Memory`), сетевые сообщения (`idFile_BitMsg`), файлы ОС (`idFile_Permanent`) и записи из `.pk4` (`idFile_InZip`), переносимые типизированные `Read*`/`Write*` (партия 3).
 - `neo/framework/EditField.h`, `neo/framework/EditField.cpp` — поле ввода одной строки: курсор, прокрутка, вставка из буфера обмена, автодополнение команд и cvar по `Tab`, отрисовка мигающего курсора (партия 3).
 - `neo/framework/DeclManager.h` — интерфейс менеджера деклараций: типы `declType_t`, регистрация типов и папок, поиск и перезагрузка деклараций, команды `list*`/`print*` (партия 3).
+- `neo/framework/Unzip.h` — API распаковки ZIP-архивов (`.pk4`): структуры архива и записи, `unzOpen`, обход файлов, чтение с распаковкой и проверкой CRC (партия 3).
+- `neo/framework/FileSystem.h` — интерфейс виртуальной файловой системы `idFileSystem`: пути `fs_*`, поиск в папках и `.pk4`, моды (`fs_game`), чтение/запись/удаление файлов, режим `pure`, список карт (партия 3).
 
 Остальные файлы (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, `Session_menu.cpp` и др.) — в следующих партиях.
