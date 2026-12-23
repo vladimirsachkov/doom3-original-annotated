@@ -51,8 +51,16 @@
 - `neo/framework/BuildDefines.h`
 - `neo/framework/BuildVersion.h`
 - `neo/framework/Console.h`
-- `neo/framework/EventLoop.h`
+- `neo/framework/EventLoop.h`, `neo/framework/EventLoop.cpp` — цикл событий: очередь событий ОС, `PushEvent`, журнал `com_journal` (партия 2).
 - `neo/framework/Compressor.h`
 - `neo/framework/Common.h`
+- `neo/framework/CVarSystem.h`, `neo/framework/CVarSystem.cpp` — система cvar'ов: флаги, регистрация статических cvar'ов, встроенные команды `set`/`reset`/`listCvars`, запись в конфиг (партия 2).
+- `neo/framework/DeclEntityDef.h`, `neo/framework/DeclEntityDef.cpp` — декларация `entityDef`: разбор пар ключ/значение, авто-`classname`, наследование `inherit*`, кэширование ресурсов (партия 2).
+- `neo/framework/Session.h` — интерфейс сессии: меню, загрузка карт, окна сообщений, демки, CD-ключи (партия 2).
+- `neo/framework/DemoFile.h`, `neo/framework/DemoFile.cpp` — запись и чтение демок (партия 2).
+- `neo/framework/CmdSystem.cpp` — реализация системы консольных команд: связный список команд, буфер, разбор токенов, встроенные команды, автодополнение (партия 2).
+- `neo/framework/Console.cpp` — реализация консоли: кольцевой буфер строк (символ + цвет), поле ввода с историей, отрисовка панели/подсказки, передача команд в `CmdSystem` (партия 2).
+- `neo/framework/KeyInput.cpp` — реализация слоя ввода: таблица имён клавиш, привязки, кэш действий `usercmd`, детектор читов, команды `bind`/`unbind` (партия 2).
+- `neo/framework/UsercmdGen.cpp` — генератор команд игрока: асинхронный опрос клавиатуры/мыши/джойстика, кольцевой буфер `usercmd_t`, движение/кнопки/импульсы (партия 2).
 
-Остальные файлы (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp` и др.) — в следующих партиях.
+Остальные файлы (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, `Session_menu.cpp` и др.) — в следующих партиях.

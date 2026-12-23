@@ -1,46 +1,63 @@
 # Ход работы / Annotation progress
 
-Обновлено 23.12.2026, после оформления отдельного русского и английского изданий документации. / Updated 2026-12-23 after splitting the documentation into separate Russian and English editions.
-
-## Структура документации / Documentation layout
-
-- **Учебники для начинающих — две отдельные версии:**
-  - русская: [`ru/README.md`](ru/README.md), учебники в `docs/ru/modules/*.md`;
-  - английская: [`en/README.md`](en/README.md), учебники в `docs/en/modules/*.md`.
-- **Комментарии в исходниках `neo/` — двуязычные:** каждая новая мысль помечена `[EN]` и `[RU]`, у функций описаны все `@param` и `@return`.
-- **Общие документы** (двуязычные): [`PROGRESS.md`](PROGRESS.md), [`COMMENTING_GUIDE.md`](COMMENTING_GUIDE.md), [`tools/verify_comments.py`](tools/verify_comments.py).
-- Недавний коммит `9d98e20` перенёс учебники в `docs/ru/modules/` и убрал из русских файлов англоязычные вставки, чтобы русская версия была самостоятельной; английские файлы — полный перевод, а не короткая выжимка.
+Обновлено после второй партии комментариев, разделения документации на RU/EN-версии и добавления туториалов для моддеров.
+Updated after the second annotation batch, the split of the documentation into RU/EN editions, and the modding tutorials.
 
 ## Сделано в первой партии / Batch 1 (done)
 
-| Модуль / Module | Прокомментированные файлы / Annotated files | Статус / Status |
+| Модуль / Module | Прокомментированные файлы / Annotated files | Статус |
 |---|---|---|
-| `neo/TypeInfo` | `TypeInfoGen.h`, `TypeInfoGen.cpp`, `main.cpp` | **весь модуль (3/3)** / **whole module (3/3)** |
-| `neo/cm` | `CollisionModel.h`, `CollisionModel_local.h`, `CollisionModel_contacts.cpp`, `CollisionModel_trace.cpp`, `CollisionModel_debug.cpp` | 5 из 10 файлов / 5 of 10 files |
-| `neo/framework` | `KeyInput.h`, `UsercmdGen.h`, `CmdSystem.h`, `BuildDefines.h`, `BuildVersion.h`, `Console.h`, `EventLoop.h`, `Compressor.h`, `Common.h` | 9 файлов / 9 files |
-| `neo/idlib/containers` | `Stack.h`, `Queue.h`, `BinSearch.h`, `PlaneSet.h`, `StrPool.h`, `StrList.h`, `HashTable.h` | 7 файлов / 7 files |
-| `neo/game/physics` | `Force.h`, `Force.cpp`, `Force_Constant.h/.cpp`, `Force_Drag.h/.cpp`, `Force_Spring.h/.cpp`, `Force_Field.h/.cpp`, `Physics.cpp` | 11 файлов / 11 files |
-| `neo/ui` | `GameWindow.h/.cpp`, `FieldWindow.h/.cpp`, `BindWindow.h/.cpp`, `MarkerWindow.h/.cpp` | 8 файлов / 8 files |
+| `neo/TypeInfo` | `TypeInfoGen.h`, `TypeInfoGen.cpp`, `main.cpp` | **весь модуль (3/3)** |
+| `neo/cm` | `CollisionModel.h`, `CollisionModel_local.h`, `CollisionModel_contacts.cpp`, `CollisionModel_trace.cpp`, `CollisionModel_debug.cpp` | 5 из 10 файлов |
+| `neo/framework` | `KeyInput.h`, `UsercmdGen.h`, `CmdSystem.h`, `BuildDefines.h`, `BuildVersion.h`, `Console.h`, `EventLoop.h`, `Compressor.h`, `Common.h` | 9 файлов |
+| `neo/idlib/containers` | `Stack.h`, `Queue.h`, `BinSearch.h`, `PlaneSet.h`, `StrPool.h`, `StrList.h`, `HashTable.h` | 7 файлов |
+| `neo/game/physics` | `Force.h`, `Force.cpp`, `Force_Constant.h/.cpp`, `Force_Drag.h/.cpp`, `Force_Spring.h/.cpp`, `Force_Field.h/.cpp`, `Physics.cpp` | 11 файлов |
+| `neo/ui` | `GameWindow.h/.cpp`, `FieldWindow.h/.cpp`, `BindWindow.h/.cpp`, `MarkerWindow.h/.cpp` | 8 файлов |
 
-Итого: **43 файла исходников/заголовков** с двуязычными комментариями RU/EN. Документация: главный `README.md`, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`, русское издание (`docs/ru/README.md` + 16 учебников в `docs/ru/modules/`), английское издание (`docs/en/README.md` + 16 учебников в `docs/en/modules/`) и скрипт проверки `docs/tools/verify_comments.py`.
+Итого в первой партии: **43 файла исходников/заголовков**.
 
-43 source/header files annotated with bilingual RU/EN comments. Documentation: root `README.md`, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`, a Russian edition (`docs/ru/README.md` + 16 guides in `docs/ru/modules/`), an English edition (`docs/en/README.md` + 16 guides in `docs/en/modules/`), and the verification script `docs/tools/verify_comments.py`.
+## Сделано во второй партии / Batch 2 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game` | `WorldSpawn.h`, `WorldSpawn.cpp` | сущность «мир»: гравитация карты, `no_stamina`, запуск скрипта карты и функций из `call*` |
+| `neo/framework` | `CVarSystem.h`, `CVarSystem.cpp` | система cvar: флаги, регистрация, команды `set`/`reset`/`listCvars`, запись в конфиг |
+| `neo/framework` | `CmdSystem.cpp` | реализация консольных команд: связный список, буфер команд, разбор токенов, встроенные команды, автодополнение |
+| `neo/framework` | `DeclEntityDef.h`, `DeclEntityDef.cpp` | разбор `entityDef`: пары ключ/значение, `classname`, наследование `inherit*` |
+| `neo/framework` | `EventLoop.cpp` | реализация цикла событий ОС: очередь событий, `PushEvent`, журнал `com_journal` |
+| `neo/framework` | `Session.h` | интерфейс сессии: меню, карты, окна сообщений, демки, CD-ключи |
+| `neo/framework` | `DemoFile.h`, `DemoFile.cpp` | запись и чтение демок (сжатие, контроль целостности, проигрывание) |
+| `neo/framework` | `Console.cpp` | реализация консоли: кольцевой буфер строк (символ + цвет), поле ввода с историей, отрисовка панели/подсказки, передача команд в `CmdSystem` |
+| `neo/framework` | `KeyInput.cpp` | реализация слоя ввода: таблица имён клавиш, привязки, кэш действий `usercmd`, детектор читов, команды `bind`/`unbind` |
+| `neo/framework` | `UsercmdGen.cpp` | генератор команд игрока: асинхронный опрос клавиатуры/мыши/джойстика, кольцевой буфер `usercmd_t`, движение/кнопки/импульсы |
+| `neo/cm` | `CollisionModel_contents.cpp` | проверка содержимого: точка, рёбра, вершины, полигоны и модель трассировки против брашей/полигонов |
+| `neo/cm` | `CollisionModel_files.cpp` | чтение/запись `.cm`-файлов моделей столкновений, кэширование и подсчёт памяти |
+
+Итого во второй партии: **16 файлов**. Всего: **59 файлов исходников/заголовков** с двуязычными комментариями RU/EN.
+
+## Туториалы и документация / Tutorials and documentation (done)
+
+- Документация разделена на две самостоятельные языковые версии: **русскую** (`docs/ru/`, оглавление `docs/ru/README.md`, учебники по модулям в `docs/ru/modules/`) и **английскую** (`docs/en/`, оглавление `docs/en/README.md`, учебники в `docs/en/modules/`). Общие документы (`README.md` в корне, `docs/README.md`, `docs/PROGRESS.md`, `docs/COMMENTING_GUIDE.md`) двуязычные; комментарии в коде `neo/` — двуязычные `[EN]`/`[RU]`.
+- Добавлены **туториалы для моддеров в двух версиях** с одинаковым набором тем:
+  - `docs/tutorials/README.md` — общее оглавление;
+  - `docs/tutorials/ru/README.md` + `01–05` — русская версия;
+  - `docs/tutorials/en/README.md` + `01–05` — английская версия.
+- Темы уроков: данные игры и папка мода (`.pk4`, `fs_game`); `entityDef` и спавн сущностей; скрипты карты (`main`, `call*`, объект `sys`); cvar'ы и консольные команды (добавление своих); первое изменение кода на C++.
 
 ## Как проверялось / Verification
 
-- **Код не изменён**: поток кода без комментариев для каждого изменённого C++-файла совпадает с ревизией `HEAD` (и с исходным baseline `a9c49da`). Проверка: `python docs/tools/verify_comments.py` (токены кода; строки и символьные литералы не путаются с комментариями) и `git diff --check`.
-- **Кодировка и переводы строк**: изменённые C++/H-файлы сохраняются в UTF-8 с BOM и CRLF, чтобы MSVC корректно читал кириллицу.
-- **Сборка оригинального дерева 2011 года не выполнялась**: это исходники под Visual Studio 2010/SConstruct, не адаптированные под современный компилятор; проверка проведена структурным сравнением кода.
+- Скрипт [`docs/tools/verify_comments.py`](tools/verify_comments.py) удаляет комментарии (не затрагивая строки и символьные литералы) и пробелы из файла в рабочей копии и из того же файла в `HEAD`, затем сравнивает поток токенов. Запуск: `python docs/tools/verify_comments.py` (все изменённые `.h/.cpp`) или с перечнем файлов.
+- Для каждого изменённого C++-файла поток кода совпадает с `HEAD`: добавлены только комментарии, UTF-8 BOM и переводы строк; логика не изменена.
+- `git diff --check` — без ошибок.
+- Сборка оригинального дерева 2011 года не выполнялась (Visual Studio 2010 / SCons, не адаптировано под современный компилятор); проверка проведена структурным сравнением кода. Туториалы не проверялись запуском в игре: игровых данных (`.pk4`) в репозитории нет, все утверждения о движке сверены с исходниками.
 
 ## Следующие партии / Next batches
 
-1. `neo/game` — остальные файлы (Player, AI, Entity, Game_local, оружие, триггеры, скрипты, физика тел).
-2. `neo/framework` — остальные файлы (FileSystem, DeclManager, CVarSystem, Session, KeyInput.cpp и т. д.).
+1. `neo/game` — остальные файлы (Player, AI, Entity, Game_local, оружие, триггеры, скрипты, физика тел, классы `Physics_*`).
+2. `neo/framework` — остальные файлы (FileSystem.cpp, DeclManager.cpp, Session.cpp, Session_menu.cpp и т. д.).
 3. `neo/idlib` — `List.h`, математика, геометрия, `bv`, хеширование.
-4. `neo/cm` — оставшиеся 5 файлов (`load`, `contents`, `translate`, `rotate`, `files`).
+4. `neo/cm` — оставшиеся файлы (`load`, `translate`, `rotate`).
 5. `neo/ui` — остальные окна, `UserInterface`, `DeviceContext`.
 6. `neo/renderer`, `neo/sound`, `neo/sys`.
 7. `neo/d3xp` (аддон), `neo/tools`, `neo/MayaImport`.
 8. Сторонние `neo/curl` и `neo/openal` — по отдельному согласованию.
-
-После каждой партии обновляются оба языковых издания учебников и этот файл.

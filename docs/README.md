@@ -8,6 +8,7 @@
 
 ## Общие документы / Shared documents
 
+- [`tutorials/README.md`](tutorials/README.md) — туториалы для моддеров: [русская версия](tutorials/ru/README.md) и [English edition](tutorials/en/README.md) / modding tutorials in two editions: Russian and English.
 - [`PROGRESS.md`](PROGRESS.md) — что уже прокомментировано и что в следующих партиях / what is annotated and what comes next.
 - [`COMMENTING_GUIDE.md`](COMMENTING_GUIDE.md) — правила двуязычного комментирования кода / rules for bilingual code annotation.
 - [`tools/verify_comments.py`](tools/verify_comments.py) — проверка, что в изменённых файлах поменялись только комментарии/BOM/пробелы, а код остался прежним / checks that modified files changed only in comments/BOM/whitespace, not in code.

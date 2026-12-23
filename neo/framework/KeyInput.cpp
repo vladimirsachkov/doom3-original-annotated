@@ -1,4 +1,4 @@
-/*
+﻿/*
 ===========================================================================
 
 Doom 3 GPL Source Code
@@ -29,22 +29,84 @@ If you have questions concerning this license or the applicable additional terms
 #include "../idlib/precompiled.h"
 #pragma hdrstop
 
+
+/*
+===============================================================================
+
+	[EN] File overview: implementation of the key input layer. Every physical key,
+	     mouse button and joystick button has a key number (0..255). For each number
+	     the console keeps a binding string (a console command such as "toggle
+	     console" or "_forward") and the cached usercmd action of that binding.
+	     The header KeyInput.h declares the static idKeyInput interface; this file
+	     contains its tables, cheat detection and the bind/unbind commands.
+	[RU] Обзор файла: реализация слоя ввода с клавиатуры. У каждой физической
+	     клавиши, кнопки мыши и джойстика есть номер (0..255). Для каждого номера
+	     консоль хранит строку привязки (консольную команду вроде "toggle console"
+	     или "_forward") и кэшированное действие usercmd этой привязки.
+	     Заголовок KeyInput.h объявляет статический интерфейс idKeyInput; этот файл
+	     содержит таблицы, детектор читов и команды bind/unbind.
+
+	[EN] Two kinds of bindings:
+	       - normal commands ("toggle console", "god"): executed as console text
+	         when the key is pressed in game;
+	       - usercmd actions ("_forward", "_attack"): read directly by the
+	         asynchronous usercmd generator (UsercmdGen.cpp) for smooth movement.
+	[RU] Два вида привязок:
+	       - обычные команды ("toggle console", "god"): выполняются как текст
+	         консоли при нажатии клавиши в игре;
+	       - действия usercmd ("_forward", "_attack"): напрямую читаются асинхронным
+	         генератором команд игрока (UsercmdGen.cpp) для плавного движения.
+
+===============================================================================
+*/
+/*
+====================
+[EN] keyname_t: one row of the key-name table. It links the name used in console
+     commands (e.g. "TAB") to the numeric key code (K_TAB) and to a localized
+     string id (#str_07018) shown in menus.
+[RU] keyname_t: одна строка таблицы имён клавиш. Связывает имя из консольных
+     команд (например, "TAB") с числовым кодом клавиши (K_TAB) и с id
+     локализованной строки (#str_07018), показываемой в меню.
+====================
+*/
 typedef struct {
+	// [EN] name: text name used in bind/unbind commands ("TAB", "MOUSE1", ...).
+	// [RU] name: текстовое имя для команд bind/unbind ("TAB", "MOUSE1", ...).
 	char	*name;
+	// [EN] keynum: numeric key code (K_* constant or character code).
+	// [RU] keynum: числовой код клавиши (константа K_* или код символа).
 	int		keynum;
+	// [EN] strId: language-dictionary key (#str_XXXXX) for the localized key name.
+	// [RU] strId: ключ словаря локализации (#str_XXXXX) для переведённого имени клавиши.
 	char	*strId;	// localized string id
 } keyname_t;
 
 // keys that can be set without a special name
+// [EN] unnamedkeys: single characters that act as keys without a special name in
+//      commands. For example, "bind f god" or "bind 1 weapon_shotgun" work because
+//      such a character is converted to its ASCII code (see StringToKeyNum).
+// [RU] unnamedkeys: одиночные символы, которые работают как клавиши без особого имени
+//      в командах. Например, "bind f god" или "bind 1 weapon_shotgun" работают, потому
+//      что такой символ превращается в свой ASCII-код (см. StringToKeyNum).
 static const char unnamedkeys[] = "*,-=./[\\]1234567890abcdefghijklmnopqrstuvwxyz";
 
 #if MACOS_X
 const char* OSX_GetLocalizedString( const char* );
 #endif
 
+// [EN] keynames: table that translates special key names (TAB, ESCAPE, F1, MOUSE1,
+//      JOY1, KP_ENTER...) to key codes and localized strings. It is terminated by a
+//      row with name == NULL, so loops are written as "for (kn = keynames; kn->name; kn++)".
+//      Semicolon and apostrophe get names because they would otherwise break command parsing.
+// [RU] keynames: таблица, переводящая особые имена клавиш (TAB, ESCAPE, F1, MOUSE1,
+//      JOY1, KP_ENTER...) в коды клавиш и строки локализации. Завершается строкой с
+//      name == NULL, поэтому циклы пишут как "for (kn = keynames; kn->name; kn++)".
+//      Точка с запятой и апостроф получили имена, иначе они ломали бы разбор команд.
 // names not in this list can either be lowercase ascii, or '0xnn' hex sequences
 keyname_t keynames[] =
 {
+	// [EN] Columns: name in commands, key code, localization string id.
+	// [RU] Колонки: имя в командах, код клавиши, id строки локализации.
 	{"TAB",				K_TAB,				"#str_07018"},
 	{"ENTER",			K_ENTER,			"#str_07019"},
 	{"ESCAPE",			K_ESCAPE,			"#str_07020"},
@@ -181,24 +243,62 @@ keyname_t keynames[] =
 
 
 
+// [EN] MAX_KEYS: size of the key tables. Key numbers must be 0..255 because each key
+//      is an index into keys[] (K_LAST_KEY in KeyInput.h is kept below 256).
+// [RU] MAX_KEYS: размер таблиц клавиш. Номера клавиш должны быть 0..255, потому что
+//      каждая клавиша — индекс в keys[] (K_LAST_KEY в KeyInput.h держится меньше 256).
 static const int	MAX_KEYS = 256;
 
+/*
+====================
+[EN] idKey: state and binding of one key number.
+[RU] idKey: состояние и привязка одной клавиши (одного номера).
+====================
+*/
 class idKey {
 public:
+	// [EN] Constructor: key is released, not repeating and has no usercmd action; binding is an empty string.
+	// [RU] Конструктор: клавиша отпущена, не повторяется и не имеет действия usercmd; привязка — пустая строка.
 					idKey( void ) { down = false; repeats = 0; usercmdAction = 0; }
+	// [EN] down: true while the key is physically held down (updated by PreliminaryKeyEvent).
+	// [RU] down: true, пока клавиша физически удерживается (обновляется в PreliminaryKeyEvent).
 	bool			down;
+	// [EN] repeats: legacy auto-repeat counter (kept for compatibility, not updated in this file).
+	// [RU] repeats: устаревший счётчик автоповтора (оставлен для совместимости, в этом файле не обновляется).
 	int				repeats;		// if > 1, it is autorepeating
+	// [EN] binding: command text executed when the key is pressed (empty = not bound).
+	// [RU] binding: текст команды, выполняемой при нажатии клавиши (пусто = не привязана).
 	idStr			binding;
+	// [EN] usercmdAction: cached UB_* action (from UsercmdGen.cpp) if the binding is a usercmd action, else 0.
+	// [RU] usercmdAction: кэшированное действие UB_* (из UsercmdGen.cpp), если привязка — действие usercmd, иначе 0.
 	int				usercmdAction;	// for testing by the asyncronous usercmd generation
 };
 
+// [EN] key_overstrikeMode: when true, typing in edit fields overwrites existing
+//      characters instead of inserting new ones (toggle with the Insert key in EditField).
+// [RU] key_overstrikeMode: когда true, набор в полях ввода заменяет существующие
+//      символы, а не вставляет новые (переключается клавишей Insert в EditField).
 bool		key_overstrikeMode = false;
+// [EN] keys: array of MAX_KEYS key states/bindings, allocated in idKeyInput::Init()
+//      and freed in Shutdown(). Index = key number.
+// [RU] keys: массив из MAX_KEYS состояний/привязок клавиш, выделяется в idKeyInput::Init()
+//      и освобождается в Shutdown(). Индекс = номер клавиши.
 idKey *		keys = NULL;
 
+// [EN] ID_DOOM_LEGACY: enables the classic Doom cheat-code detector below (it only
+//      prints a message when a code is typed; gameplay cheats are separate commands).
+// [RU] ID_DOOM_LEGACY: включает детектор классических читов Doom ниже (он лишь печатает
+//      сообщение при наборе кода; игровые читы — это отдельные команды).
 #define ID_DOOM_LEGACY
 
 #ifdef ID_DOOM_LEGACY
 
+// [EN] cheatCodes: NULL-terminated list of legacy cheat strings to recognise while
+//      the player types on the keyboard (iddqd, idkfa, idfa, ...). The commented-out
+//      codes are disabled in the original source.
+// [RU] cheatCodes: список классических читов (iddqd, idkfa, idfa, ...), завершённый NULL,
+//      которые распознаются при наборе на клавиатуре. Закомментированные коды выключены
+//      в оригинальном исходнике.
 char *		cheatCodes[] = {
 	"iddqd",		// Invincibility
 	"idkfa",		// All weapons, keys, ammo, and 200% armor
@@ -222,7 +322,15 @@ char *		cheatCodes[] = {
 */
 	NULL
 };
+// [EN] lastKeys: ring of the 16 most recent key presses, duplicated in two halves
+//      (0..15 and 16..31) so a cheat word can be compared even when it wraps around
+//      the end of the ring. Only printable keys are stored (key code is the character).
+// [RU] lastKeys: кольцо из 16 последних нажатий, продублированное в двух половинах
+//      (0..15 и 16..31), чтобы слово чита можно было сравнить даже при переходе через
+//      конец кольца. Хранятся только печатные клавиши (код клавиши = символ).
 char		lastKeys[32];
+// [EN] lastKeyIndex: next ring slot (0..15) where a key press will be written.
+// [RU] lastKeyIndex: следующий слот кольца (0..15), куда будет записано нажатие.
 int			lastKeyIndex;
 
 #endif
@@ -231,6 +339,18 @@ int			lastKeyIndex;
 ===================
 idKeyInput::ArgCompletion_KeyName
 ===================
+*/
+/*
+====================
+[EN] ArgCompletion_KeyName: Tab-completion for key names. First every character from
+     unnamedkeys is offered, then every named key from keynames; each suggestion is
+     "command name" (args[0] plus the key name).
+[RU] ArgCompletion_KeyName: автодополнение имён клавиш. Сначала предлагается каждый
+     символ из unnamedkeys, затем каждое именованное имя из keynames; каждая подсказка —
+     "команда имя" (args[0] плюс имя клавиши).
+@param args [EN] Current command arguments (args[0] is bind/unbind). [RU] Текущие аргументы (args[0] — bind/unbind).
+@param callback [EN] Receives each suggested completion string. [RU] Получает каждую строку-подсказку.
+====================
 */
 void idKeyInput::ArgCompletion_KeyName( const idCmdArgs &args, void(*callback)( const char *s ) ) {
 	keyname_t *kn;
@@ -250,6 +370,13 @@ void idKeyInput::ArgCompletion_KeyName( const idCmdArgs &args, void(*callback)( 
 idKeyInput::GetOverstrikeMode
 ===================
 */
+/*
+====================
+[EN] GetOverstrikeMode: returns the global overstrike flag used by text edit fields.
+[RU] GetOverstrikeMode: возвращает глобальный флаг замены (overstrike) для полей ввода.
+@return [EN] Current value of key_overstrikeMode. [RU] Текущее значение key_overstrikeMode.
+====================
+*/
 bool idKeyInput::GetOverstrikeMode( void ) {
 	return key_overstrikeMode;
 }
@@ -259,6 +386,13 @@ bool idKeyInput::GetOverstrikeMode( void ) {
 idKeyInput::SetOverstrikeMode
 ===================
 */
+/*
+====================
+[EN] SetOverstrikeMode: changes the global overstrike flag (true = overwrite, false = insert).
+[RU] SetOverstrikeMode: меняет глобальный флаг замены (true — замена, false — вставка).
+@param state [EN] New overstrike mode. [RU] Новый режим замены.
+====================
+*/
 void idKeyInput::SetOverstrikeMode( bool state ) {
 	key_overstrikeMode = state;
 }
@@ -267,6 +401,16 @@ void idKeyInput::SetOverstrikeMode( bool state ) {
 ===================
 idKeyInput::IsDown
 ===================
+*/
+/*
+====================
+[EN] IsDown: tells whether a key is currently held down. Key number -1 ("no key")
+     always returns false. Original code does not range-check other values.
+[RU] IsDown: сообщает, удерживается ли клавиша сейчас. Номер -1 («нет клавиши»)
+     всегда даёт false. В оригинале диапазон для остальных значений не проверяется.
+@param keynum [EN] Key number (0..255) or -1. [RU] Номер клавиши (0..255) или -1.
+@return [EN] True if the key is down. [RU] true, если клавиша удерживается.
+====================
 */
 bool idKeyInput::IsDown( int keynum ) {
 	if ( keynum == -1 ) {
@@ -288,6 +432,24 @@ the K_* names are matched up.
 to be configured even if they don't have defined names.
 ===================
 */
+/*
+====================
+[EN] StringToKeyNum: converts a key name from a console command to a key number.
+     Accepted forms:
+       - a single character: its ASCII/byte code ("f" -> 'f', "1" -> '1');
+       - a 4-character hex code "0xNN": raw key number for unnamed keys/buttons;
+       - a name from keynames ("TAB", "MOUSE1", ...), case-insensitive.
+     Returns -1 for an empty string or an unknown name.
+[RU] StringToKeyNum: переводит имя клавиши из консольной команды в номер клавиши.
+     Допустимые формы:
+       - одиночный символ: его ASCII/байтовый код ("f" -> 'f', "1" -> '1');
+       - четырёхсимвольный hex-код "0xNN": «сырой» номер для клавиш без имени;
+       - имя из keynames ("TAB", "MOUSE1", ...), без учёта регистра.
+     Возвращает -1 для пустой строки или неизвестного имени.
+@param str [EN] Key name text. [RU] Текст имени клавиши.
+@return [EN] Key number 0..255, or -1 if not recognised. [RU] Номер клавиши 0..255 или -1, если не распознано.
+====================
+*/
 int idKeyInput::StringToKeyNum( const char *str ) {
 	keyname_t	*kn;
 	
@@ -298,6 +460,8 @@ int idKeyInput::StringToKeyNum( const char *str ) {
 		return (unsigned char)(str[0]);
 	}
 
+	// [EN] Hex form "0xNN": n1 is the high nibble, n2 the low nibble; invalid digits count as 0.
+	// [RU] Hex-форма "0xNN": n1 — старший полубайт, n2 — младший; неверные цифры считаются нулём.
 	// check for hex code
 	if ( str[0] == '0' && str[1] == 'x' && strlen( str ) == 4 ) {
 		int		n1, n2;
@@ -341,6 +505,35 @@ Returns a string (either a single ascii char, a K_* name, or a 0x11 hex string) 
 given keynum.
 ===================
 */
+/*
+====================
+[EN] KeyNumToString: converts a key number back to text.
+       1. -1 -> "<KEY NOT FOUND>"; values outside 0..255 -> "<OUT OF RANGE>".
+       2. Printable ASCII (33..126 except quote, semicolon and apostrophe) -> the
+          character produced on this keyboard layout (Sys_MapCharForKey).
+       3. A known name from keynames -> either the short command name (localized == false
+          or no localization id) or the language-dictionary string (localized == true).
+          On macOS a few keys use OSX_GetLocalizedString instead.
+       4. With localized == true, high-ASCII characters 161..255 are returned as is.
+       5. Everything else becomes a 4-character hex string "0xNN".
+     The result is stored in a function-static buffer tinystr, so the returned pointer
+     is overwritten by the next call and must not be kept.
+[RU] KeyNumToString: переводит номер клавиши обратно в текст.
+       1. -1 -> "<KEY NOT FOUND>"; значения вне 0..255 -> "<OUT OF RANGE>".
+       2. Печатный ASCII (33..126 кроме кавычки, точки с запятой и апострофа) -> символ,
+          который даёт текущая раскладка (Sys_MapCharForKey).
+       3. Известное имя из keynames -> либо короткое имя для команд (localized == false
+          или нет id локализации), либо строка из словаря языка (localized == true).
+          На macOS несколько клавиш используют OSX_GetLocalizedString.
+       4. При localized == true символы старого ASCII 161..255 возвращаются как есть.
+       5. Всё остальное превращается в 4-символьную hex-строку "0xNN".
+     Результат лежит в статическом буфере tinystr, поэтому возвращённый указатель
+     затирается следующим вызовом и сохранять его нельзя.
+@param keynum [EN] Key number. [RU] Номер клавиши.
+@param localized [EN] True to return the localized key name for UI, false for console command names. [RU] true — локализованное имя для интерфейса, false — имя для консольных команд.
+@return [EN] Pointer to a static string. [RU] Указатель на статическую строку.
+====================
+*/
 const char *idKeyInput::KeyNumToString( int keynum, bool localized ) {
 	keyname_t	*kn;	
 	static	char	tinystr[5];
@@ -354,6 +547,8 @@ const char *idKeyInput::KeyNumToString( int keynum, bool localized ) {
 		return "<OUT OF RANGE>";
 	}
 
+	// [EN] Printable ASCII: rely on the OS keyboard layout mapping (e.g. AZERTY, QWERTZ).
+	// [RU] Печатный ASCII: используем раскладку ОС (например, AZERTY, QWERTZ).
 	// check for printable ascii (don't use quote)
 	if ( keynum > 32 && keynum < 127 && keynum != '"' && keynum != ';' && keynum != '\'' ) {
 		tinystr[0] = Sys_MapCharForKey( keynum );
@@ -361,6 +556,8 @@ const char *idKeyInput::KeyNumToString( int keynum, bool localized ) {
 		return tinystr;
 	}
 
+	// [EN] Table lookup: localized UI names come from the language dictionary ("#str_...").
+	// [RU] Поиск по таблице: локализованные имена для интерфейса берутся из словаря ("#str_...").
 	// check for a key string
 	for ( kn = keynames; kn->name; kn++ ) {
 		if ( keynum == kn->keynum ) {
@@ -387,6 +584,8 @@ const char *idKeyInput::KeyNumToString( int keynum, bool localized ) {
 		}
 	}
 
+	// [EN] High-ASCII letters (161..255) are valid localized characters on European keyboards.
+	// [RU] Буквы старого ASCII (161..255) — допустимые локализованные символы европейских раскладок.
 	// check for European high-ASCII characters
 	if ( localized && keynum >= 161 && keynum <= 255 ) {
 		tinystr[0] = keynum;
@@ -394,6 +593,8 @@ const char *idKeyInput::KeyNumToString( int keynum, bool localized ) {
 		return tinystr;
 	}
 
+	// [EN] Fallback: format the key number as "0xNN" (two lowercase hex digits).
+	// [RU] Запасной вариант: форматируем номер как "0xNN" (две hex-цифры в нижнем регистре).
 	// make a hex string
 	i = keynum >> 4;
 	j = keynum & 15;
@@ -411,6 +612,30 @@ const char *idKeyInput::KeyNumToString( int keynum, bool localized ) {
 ===================
 idKeyInput::SetBinding
 ===================
+*/
+/*
+====================
+[EN] SetBinding: assigns a command string to a key. Steps:
+       1. keynum == -1 (no key) is ignored;
+       2. usercmdGen->Clear() drops all pressed-button states so a key held during
+          rebinding is not stuck forever;
+       3. the binding text is stored in keys[keynum].binding;
+       4. CommandStringUsercmdData(binding) caches whether the binding is a usercmd
+          action (_forward, _attack, ...) and which one;
+       5. CVAR_ARCHIVE is marked modified so the config file with new binds is saved
+          at the next opportunity.
+[RU] SetBinding: назначает строку команды клавише. Шаги:
+       1. keynum == -1 («нет клавиши») игнорируется;
+       2. usercmdGen->Clear() сбрасывает состояния кнопок, чтобы клавиша, зажатая при
+          переназначении, не «залипла» навсегда;
+       3. текст привязки сохраняется в keys[keynum].binding;
+       4. CommandStringUsercmdData(binding) кэширует, является ли привязка действием
+          usercmd (_forward, _attack, ...) и каким именно;
+       5. CVAR_ARCHIVE помечается изменённым, чтобы конфиг с новыми привязками был
+          сохранён при первой возможности.
+@param keynum [EN] Key number (0..255) or -1. [RU] Номер клавиши (0..255) или -1.
+@param binding [EN] Command text; empty string removes the binding. [RU] Текст команды; пустая строка убирает привязку.
+====================
 */
 void idKeyInput::SetBinding( int keynum, const char *binding ) {
 	if ( keynum == -1 ) {
@@ -437,6 +662,18 @@ void idKeyInput::SetBinding( int keynum, const char *binding ) {
 idKeyInput::GetBinding
 ===================
 */
+/*
+====================
+[EN] GetBinding: returns the command text bound to a key; key -1 gives "".
+     The returned pointer refers to the idStr inside keys[keynum] and stays valid
+     until that binding is changed.
+[RU] GetBinding: возвращает текст команды, привязанной к клавише; для -1 — "".
+     Возвращённый указатель ссылается на idStr внутри keys[keynum] и действителен,
+     пока привязка не изменена.
+@param keynum [EN] Key number or -1. [RU] Номер клавиши или -1.
+@return [EN] Binding text (never NULL). [RU] Текст привязки (никогда не NULL).
+====================
+*/
 const char *idKeyInput::GetBinding( int keynum ) {
 	if ( keynum == -1 ) {
 		return "";
@@ -450,6 +687,16 @@ const char *idKeyInput::GetBinding( int keynum ) {
 idKeyInput::GetUsercmdAction
 ===================
 */
+/*
+====================
+[EN] GetUsercmdAction: returns the cached usercmd action of the key's binding
+     (a UB_* value from UsercmdGen.cpp) or 0 when the binding is a plain console command.
+[RU] GetUsercmdAction: возвращает кэшированное действие usercmd для привязки клавиши
+     (значение UB_* из UsercmdGen.cpp) или 0, если привязка — обычная консольная команда.
+@param keynum [EN] Key number. [RU] Номер клавиши.
+@return [EN] UB_* action or 0. [RU] Действие UB_* или 0.
+====================
+*/
 int idKeyInput::GetUsercmdAction( int keynum ) {
 	return keys[ keynum ].usercmdAction;
 }
@@ -458,6 +705,19 @@ int idKeyInput::GetUsercmdAction( int keynum ) {
 ===================
 Key_Unbind_f
 ===================
+*/
+/*
+====================
+[EN] Key_Unbind_f: console command "unbind <key|command>".
+     If the argument is a key name, that key's binding is cleared. If it is not a key,
+     it is treated as a command string and every key bound to that command is unbound
+     (UnbindBinding). If neither worked, an error is printed.
+[RU] Key_Unbind_f: консольная команда "unbind <клавиша|команда>".
+     Если аргумент — имя клавиши, привязка этой клавиши очищается. Если это не клавиша,
+     аргумент считается строкой команды и от неё отвязываются все клавиши (UnbindBinding).
+     Если не сработало ни то ни другое, печатается сообщение об ошибке.
+@param args [EN] Tokenized command line (needs exactly one argument). [RU] Разобранная строка (нужен ровно один аргумент).
+====================
 */
 void Key_Unbind_f( const idCmdArgs &args ) {
 	int		b;
@@ -483,6 +743,15 @@ void Key_Unbind_f( const idCmdArgs &args ) {
 Key_Unbindall_f
 ===================
 */
+/*
+====================
+[EN] Key_Unbindall_f: console command "unbindall" - clears the binding of every key
+     from 0 to MAX_KEYS-1 by calling SetBinding(i, "") for each.
+[RU] Key_Unbindall_f: консольная команда "unbindall" — очищает привязку каждой клавиши
+     от 0 до MAX_KEYS-1, вызывая SetBinding(i, "") для каждой.
+@param args [EN] Tokenized command line (unused). [RU] Разобранная строка команды (не используется).
+====================
+*/
 void Key_Unbindall_f( const idCmdArgs &args ) {
 	int		i;
 	
@@ -495,6 +764,23 @@ void Key_Unbindall_f( const idCmdArgs &args ) {
 ===================
 Key_Bind_f
 ===================
+*/
+/*
+====================
+[EN] Key_Bind_f: console command "bind <key> [command...]".
+       bind <key>            - prints the current binding of the key or says it is not bound;
+       bind <key> <command>  - binds the key to the command. All words after the key
+                               are joined with single spaces into cmd (buffer MAX_STRING_CHARS).
+     An invalid key name prints an error. Unknown commands are allowed: the binding is
+     just text and will be executed in the console when the key is pressed.
+[RU] Key_Bind_f: консольная команда "bind <клавиша> [команда...]".
+       bind <клавиша>            — печатает текущую привязку клавиши или сообщает, что её нет;
+       bind <клавиша> <команда>  — привязывает клавишу к команде. Все слова после клавиши
+                                   склеиваются через пробел в cmd (буфер MAX_STRING_CHARS).
+     Неверное имя клавиши печатает ошибку. Неизвестные команды разрешены: привязка —
+     просто текст, который выполнится в консоли при нажатии клавиши.
+@param args [EN] Tokenized command line. [RU] Разобранная строка команды.
+====================
 */
 void Key_Bind_f( const idCmdArgs &args ) {
 	int			i, c, b;
@@ -522,6 +808,8 @@ void Key_Bind_f( const idCmdArgs &args ) {
 		return;
 	}
 	
+	// [EN] Join words 2..c-1 into cmd; original code uses strcat without a bounds check.
+	// [RU] Склеиваем слова 2..c-1 в cmd; в оригинале используется strcat без проверки длины.
 	// copy the rest of the command line
 	cmd[0] = 0;		// start out with a null string
 	for ( i = 2; i < c; i++ ) {
@@ -540,6 +828,21 @@ Key_BindUnBindTwo_f
 
 binds keynum to bindcommand and unbinds if there are already two binds on the key
 ============
+*/
+/*
+====================
+[EN] Key_BindUnBindTwo_f: console command "bindunbindtwo <keynum> <command>" used by the
+     controls menu. It keeps at most two keys bound to the same command: if the command is
+     already bound to two or more keys and the new key is not one of them, all existing
+     bindings of that command are removed before binding the new key. Unlike "bind",
+     the key is a raw number (atoi) and the command is only args[2] (one word).
+[RU] Key_BindUnBindTwo_f: консольная команда "bindunbindtwo <номер> <команда>" для меню
+     управления. Держит не больше двух клавиш на одну команду: если команда уже привязана
+     к двум или более клавишам и новая клавиша не входит в их число, все старые привязки
+     этой команды снимаются, затем привязывается новая. В отличие от "bind", клавиша —
+     это число (atoi), а команда — только args[2] (одно слово).
+@param args [EN] Tokenized command line: args[1]=key number, args[2]=command. [RU] Разобранная строка: args[1]=номер клавиши, args[2]=команда.
+====================
 */
 void Key_BindUnBindTwo_f( const idCmdArgs &args ) {
 	int c = args.Argc();
@@ -563,6 +866,19 @@ idKeyInput::WriteBindings
 
 Writes lines containing "bind key value"
 ============
+*/
+/*
+====================
+[EN] WriteBindings: saves all key bindings to a config file. It first writes
+     "unbindall\n" so stale binds from older configs are removed on load, then for
+     every non-empty binding writes: bind "key" "command". A backslash key needs
+     special quoting: bind "\\" "command" so the backslash reaches the parser.
+[RU] WriteBindings: сохраняет все привязки клавиш в конфиг. Сначала пишет
+     "unbindall\n", чтобы при загрузке убрать старые привязки из прежних конфигов,
+     затем для каждой непустой привязки пишет: bind "клавиша" "команда". Для клавиши
+     обратный слэш требует особого экранирования: bind "\\" "команда".
+@param f [EN] Open text file (config) receiving the lines. [RU] Открытый текстовый файл (конфиг) для записи.
+====================
 */
 void idKeyInput::WriteBindings( idFile *f ) {
 	int		i;
@@ -588,6 +904,15 @@ void idKeyInput::WriteBindings( idFile *f ) {
 Key_ListBinds_f
 ============
 */
+/*
+====================
+[EN] Key_ListBinds_f: console command "listBinds" - prints every bound key as
+     `KEY "command"` using the non-localized key names.
+[RU] Key_ListBinds_f: консольная команда "listBinds" — печатает каждую привязанную
+     клавишу как `KEY "команда"` с нелокализованными именами.
+@param args [EN] Tokenized command line (unused). [RU] Разобранная строка команды (не используется).
+====================
+*/
 void Key_ListBinds_f( const idCmdArgs &args ) {
 	int		i;
 
@@ -603,6 +928,22 @@ void Key_ListBinds_f( const idCmdArgs &args ) {
 idKeyInput::KeysFromBinding
 returns the localized name of the key for the binding
 ============
+*/
+/*
+====================
+[EN] KeysFromBinding: returns a lowercase, localized list of the keys bound to a
+     command (for example "w, uparrow"). Multiple key names are separated by the
+     localized string #str_07183. If nothing is bound, the localized "not bound"
+     text (#str_07133) is returned. The result lives in a function-static buffer
+     keyName[MAX_STRING_CHARS] that is overwritten on the next call.
+[RU] KeysFromBinding: возвращает строчный локализованный список клавиш, привязанных
+     к команде (например, "w, uparrow"). Несколько имён разделяются локализованной
+     строкой #str_07183. Если привязок нет, возвращается локализованный текст
+     «не назначено» (#str_07133). Результат лежит в статическом буфере
+     keyName[MAX_STRING_CHARS] и затирается следующим вызовом.
+@param bind [EN] Binding command text (e.g. "_forward"). [RU] Текст команды (например, "_forward").
+@return [EN] Pointer to the static result string. [RU] Указатель на статическую строку результата.
+====================
 */
 const char *idKeyInput::KeysFromBinding( const char *bind ) {
 	int i;
@@ -632,6 +973,16 @@ idKeyInput::BindingFromKey
 returns the binding for the localized name of the key
 ============
 */
+/*
+====================
+[EN] BindingFromKey: returns the command bound to a key given by name or hex code.
+     Returns NULL when the key name is unknown or the number is out of range.
+[RU] BindingFromKey: возвращает команду, привязанную к клавише, заданной именем или
+     hex-кодом. Возвращает NULL, если имя неизвестно или номер вне диапазона.
+@param key [EN] Key name ("TAB", "f", "0x40"). [RU] Имя клавиши ("TAB", "f", "0x40").
+@return [EN] Binding text or NULL. [RU] Текст привязки или NULL.
+====================
+*/
 const char *idKeyInput::BindingFromKey( const char *key ) {
 	const int keyNum = idKeyInput::StringToKeyNum( key );
 	if ( keyNum<0 || keyNum >= MAX_KEYS ) {
@@ -644,6 +995,16 @@ const char *idKeyInput::BindingFromKey( const char *key ) {
 ============
 idKeyInput::UnbindBinding
 ============
+*/
+/*
+====================
+[EN] UnbindBinding: removes every key binding whose command matches `binding`
+     (case-insensitive). Used by "unbind <command>" and bindunbindtwo.
+[RU] UnbindBinding: снимает все привязки клавиш, чья команда совпадает с `binding`
+     (без учёта регистра). Используется в "unbind <команда>" и bindunbindtwo.
+@param binding [EN] Command string to remove. [RU] Строка команды для удаления.
+@return [EN] True if at least one key was unbound. [RU] true, если была снята хотя бы одна привязка.
+====================
 */
 bool idKeyInput::UnbindBinding( const char *binding ) {
 	bool unbound = false;
@@ -665,6 +1026,14 @@ bool idKeyInput::UnbindBinding( const char *binding ) {
 idKeyInput::NumBinds
 ============
 */
+/*
+====================
+[EN] NumBinds: counts how many keys are currently bound to the given command.
+[RU] NumBinds: считает, сколько клавиш сейчас привязано к указанной команде.
+@param binding [EN] Command string to count. [RU] Строка команды для подсчёта.
+@return [EN] Number of keys with that binding. [RU] Количество клавиш с такой привязкой.
+====================
+*/
 int idKeyInput::NumBinds( const char *binding ) {
 	int i, count = 0;
 
@@ -683,6 +1052,17 @@ int idKeyInput::NumBinds( const char *binding ) {
 idKeyInput::KeyIsBountTo
 ============
 */
+/*
+====================
+[EN] KeyIsBoundTo: checks whether a specific key is bound to the given command.
+     (The comment above the definition in the original contains a typo "KeyIsBountTo".)
+[RU] KeyIsBoundTo: проверяет, привязана ли конкретная клавиша к указанной команде.
+     (В комментарии над определением в оригинале опечатка "KeyIsBountTo".)
+@param keynum [EN] Key number. [RU] Номер клавиши.
+@param binding [EN] Command string. [RU] Строка команды.
+@return [EN] True if keynum is in range and bound to binding. [RU] true, если номер в диапазоне и клавиша привязана к binding.
+====================
+*/
 bool idKeyInput::KeyIsBoundTo( int keynum, const char *binding ) {
 	if ( keynum >= 0 && keynum < MAX_KEYS ) {
 		return ( keys[keynum].binding.Icmp( binding ) == 0 );
@@ -698,17 +1078,43 @@ Tracks global key up/down state
 Called by the system for both key up and key down events
 ===================
 */
+/*
+====================
+[EN] PreliminaryKeyEvent: called for every raw key event before it is dispatched, so
+     idKeyInput::IsDown() is already correct while handling the same event.
+       - updates keys[keynum].down;
+       - on a key press (down == true) feeds the ID_DOOM_LEGACY cheat detector:
+         the key code is written to both halves of lastKeys, lastKeyIndex advances
+         modulo 16, and each cheat code is compared with the last l characters before
+         the write position; on a match "your memory serves you well!" is printed.
+     Cheat keys must be printable characters, because only the character code is stored.
+[RU] PreliminaryKeyEvent: вызывается для каждого сырого события клавиши до его обработки,
+     поэтому idKeyInput::IsDown() уже корректен при обработке этого же события.
+       - обновляет keys[keynum].down;
+       - при нажатии (down == true) кормит детектор читов ID_DOOM_LEGACY:
+         код клавиши пишется в обе половины lastKeys, lastKeyIndex сдвигается по модулю 16,
+         и каждый чит сравнивается с последними l символами перед позицией записи; при
+         совпадении печатается "your memory serves you well!".
+     Клавиши читов должны быть печатными символами, потому что хранится только код символа.
+@param keynum [EN] Key number that changed state. [RU] Номер клавиши, изменившей состояние.
+@param down [EN] True for press, false for release. [RU] true — нажатие, false — отпускание.
+====================
+*/
 void idKeyInput::PreliminaryKeyEvent( int keynum, bool down ) {
 	keys[keynum].down = down;
 
 #ifdef ID_DOOM_LEGACY
 	if ( down ) {
+		// [EN] Store the key in both mirrored halves and advance the ring index (0..15).
+		// [RU] Пишем клавишу в обе зеркальные половины и сдвигаем индекс кольца (0..15).
 		lastKeys[ 0 + ( lastKeyIndex & 15 )] = keynum;
 		lastKeys[16 + ( lastKeyIndex & 15 )] = keynum;
 		lastKeyIndex = ( lastKeyIndex + 1 ) & 15;
 		for ( int i = 0; cheatCodes[i] != NULL; i++ ) {
 			int l = strlen( cheatCodes[i] );
 			assert( l <= 16 );
+			// [EN] Compare the l keys typed just before the current ring position with the cheat word (case-insensitive).
+			// [RU] Сравниваем l клавиш, набранных прямо перед текущей позицией кольца, со словом чита (без учёта регистра).
 			if ( idStr::Icmpn( lastKeys + 16 + ( lastKeyIndex & 15 ) - l, cheatCodes[i], l ) == 0 ) {
 				common->Printf( "your memory serves you well!\n" );
 				break;
@@ -722,6 +1128,22 @@ void idKeyInput::PreliminaryKeyEvent( int keynum, bool down ) {
 =================
 idKeyInput::ExecKeyBinding
 =================
+*/
+/*
+====================
+[EN] ExecKeyBinding: runs the command bound to a key when it is pressed in game.
+     If the binding is an async usercmd action (_forward, _attack, ...), nothing is
+     queued and false is returned: those actions are already read directly by the
+     usercmd generator. Otherwise the binding text plus a newline is appended to the
+     command buffer and true is returned.
+[RU] ExecKeyBinding: выполняет команду, привязанную к клавише, при нажатии в игре.
+     Если привязка — асинхронное действие usercmd (_forward, _attack, ...), в очередь
+     ничего не ставится и возвращается false: такие действия уже читает напрямую
+     генератор команд. Иначе текст привязки с переводом строки дописывается в буфер
+     команд и возвращается true.
+@param keynum [EN] Key number that was pressed. [RU] Номер нажатой клавиши.
+@return [EN] False if the binding is a usercmd action, true otherwise. [RU] false, если привязка — действие usercmd, иначе true.
+====================
 */
 bool idKeyInput::ExecKeyBinding( int keynum ) {
 	// commands that are used by the async thread
@@ -743,6 +1165,18 @@ bool idKeyInput::ExecKeyBinding( int keynum ) {
 idKeyInput::ClearStates
 ===================
 */
+/*
+====================
+[EN] ClearStates: releases all keys in the table. Keys marked as down are passed
+     through PreliminaryKeyEvent(i, false) so any state kept there is updated too;
+     then usercmdGen->Clear() resets button/key states in the command generator.
+     Called when focus is lost or menus open, so no key stays "stuck".
+[RU] ClearStates: отпускает все клавиши в таблице. Для клавиш, помеченных как нажатые,
+     вызывается PreliminaryKeyEvent(i, false), чтобы обновить и связанное состояние;
+     затем usercmdGen->Clear() сбрасывает состояния кнопок/клавиш в генераторе команд.
+     Вызывается при потере фокуса или открытии меню, чтобы клавиши не «залипали».
+====================
+*/
 void idKeyInput::ClearStates( void ) {
 	int i;
 
@@ -762,6 +1196,18 @@ void idKeyInput::ClearStates( void ) {
 idKeyInput::Init
 ===================
 */
+/*
+====================
+[EN] Init: allocates keys[] (MAX_KEYS idKey objects, each constructor clears its
+     fields) and registers the console commands:
+       bind, bindunbindtwo, unbind, unbindall, listBinds.
+     bind and unbind get ArgCompletion_KeyName for Tab completion of key names.
+[RU] Init: выделяет keys[] (MAX_KEYS объектов idKey, конструктор каждого очищает поля)
+     и регистрирует консольные команды:
+       bind, bindunbindtwo, unbind, unbindall, listBinds.
+     Для bind и unbind подключается ArgCompletion_KeyName для автодополнения имён клавиш.
+====================
+*/
 void idKeyInput::Init( void ) {
 
 	keys = new idKey[MAX_KEYS];
@@ -778,6 +1224,12 @@ void idKeyInput::Init( void ) {
 ===================
 idKeyInput::Shutdown
 ===================
+*/
+/*
+====================
+[EN] Shutdown: frees the keys[] array and sets the pointer to NULL.
+[RU] Shutdown: освобождает массив keys[] и обнуляет указатель.
+====================
 */
 void idKeyInput::Shutdown( void ) {
 	delete [] keys;

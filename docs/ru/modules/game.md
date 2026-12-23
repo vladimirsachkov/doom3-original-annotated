@@ -52,5 +52,6 @@
 - `neo/game/physics/Force_Spring.h` / `.cpp`
 - `neo/game/physics/Force_Field.h` / `.cpp`
 - `neo/game/physics/Physics.cpp`
+- `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — сущность «мир»: гравитация карты, `no_stamina`, запуск скрипта карты и функций из `call*` (партия 2)
 
-Остальные файлы модуля планируется комментировать следующими партиями.
+Остальные файлы модуля (`Game_local`, `Player`, `Entity`, `AI`, оружие, триггеры, скрипты и др.) планируется комментировать следующими партиями.

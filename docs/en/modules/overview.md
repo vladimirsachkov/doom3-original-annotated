@@ -66,6 +66,7 @@ Game entities are described in `.def` and `.script` files inside the game `.pk4`
 If you are a complete beginner:
 
 0. `docs/en/modules/for-beginners.md` — if C++ is new to you: what a class, a pointer, `idVec3`, `Think` and other scary words are.
+0.5. `docs/tutorials/en/README.md` — if you want to start changing the game right away: five step-by-step modding lessons (data and `.pk4`, `entityDef`, scripts, cvars and commands, your first C++ change).
 1. `docs/en/modules/idlib.md` — what ready-made tools already exist (so you don't write your own).
 2. `docs/en/modules/framework.md` — how the engine starts up and runs a frame.
 3. `docs/en/modules/game.md` — how the game itself is put together.

@@ -51,8 +51,16 @@ Imagine that `framework` is the **building manager** of the engine. It doesn't p
 - `neo/framework/BuildDefines.h`
 - `neo/framework/BuildVersion.h`
 - `neo/framework/Console.h`
-- `neo/framework/EventLoop.h`
+- `neo/framework/EventLoop.h`, `neo/framework/EventLoop.cpp` — the event loop: OS event queue, `PushEvent`, the `com_journal` event journal (batch 2).
 - `neo/framework/Compressor.h`
 - `neo/framework/Common.h`
+- `neo/framework/CVarSystem.h`, `neo/framework/CVarSystem.cpp` — the cvar system: flags, static cvar registration, built-in `set`/`reset`/`listCvars` commands, writing configs (batch 2).
+- `neo/framework/DeclEntityDef.h`, `neo/framework/DeclEntityDef.cpp` — the `entityDef` declaration: key/value parsing, automatic `classname`, `inherit*` chains, media precaching (batch 2).
+- `neo/framework/Session.h` — the session interface: menus, map loading, message boxes, demos, CD keys (batch 2).
+- `neo/framework/DemoFile.h`, `neo/framework/DemoFile.cpp` — demo recording and playback (batch 2).
+- `neo/framework/CmdSystem.cpp` — the console command system implementation: command list, command buffer, tokenizing, built-in commands, tab completion (batch 2).
+- `neo/framework/Console.cpp` — console implementation: ring buffer of text lines (character + color), input edit field with history, drawing as a panel/notification overlay, forwarding commands to `CmdSystem` (batch 2).
+- `neo/framework/KeyInput.cpp` — key input layer implementation: key-name table, bindings, cached `usercmd` actions, cheat detection, `bind`/`unbind` commands (batch 2).
+- `neo/framework/UsercmdGen.cpp` — player command generator: asynchronous keyboard/mouse/joystick sampling, `usercmd_t` ring buffer, movement/buttons/impulses (batch 2).
 
-The remaining files (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, etc.) are planned for the next batches.
+The remaining files (`FileSystem.cpp`, `DeclManager.cpp`, `Session.cpp`, `Session_menu.cpp`, etc.) are planned for the next batches.

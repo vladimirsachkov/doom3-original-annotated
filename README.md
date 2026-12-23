@@ -24,9 +24,10 @@
 1. **[`docs/ru/README.md`](docs/ru/README.md)** — оглавление русской версии документации.
 2. **[`docs/ru/modules/overview.md`](docs/ru/modules/overview.md)** — общая картина: как устроен Doom 3 на пальцах.
 3. **[`docs/ru/modules/for-beginners.md`](docs/ru/modules/for-beginners.md)** — если C++ в новинку: классы, указатели, `idVec3`, `Think` и другие страшные слова.
-4. Файл нужного модуля из таблицы ниже.
-5. Если хотите сразу код — откройте, например, [`neo/TypeInfo/TypeInfoGen.h`](neo/TypeInfo/TypeInfoGen.h) или [`neo/game/physics/Force.h`](neo/game/physics/Force.h): там уже стоят комментарии `[EN]`/`[RU]`.
-6. Что уже сделано и что в следующих партиях — [`docs/PROGRESS.md`](docs/PROGRESS.md).
+4. Хотите сразу менять игру — пройдите **[туториалы для моддеров](docs/tutorials/ru/README.md)**: пять пошаговых уроков (данные и `.pk4`, `entityDef`, скрипты, cvar'ы и команды, первое изменение C++). Английская версия — [`docs/tutorials/en/README.md`](docs/tutorials/en/README.md).
+5. Файл нужного модуля из таблицы ниже.
+6. Если хотите сразу код — откройте, например, [`neo/TypeInfo/TypeInfoGen.h`](neo/TypeInfo/TypeInfoGen.h) или [`neo/game/physics/Force.h`](neo/game/physics/Force.h): там уже стоят комментарии `[EN]`/`[RU]`.
+7. Что уже сделано и что в следующих партиях — [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 Английская версия учебников начинается с [`docs/en/README.md`](docs/en/README.md); комментарии в исходниках при этом общие для обеих версий.
 
@@ -35,9 +36,9 @@
 | Модуль | Простыми словами | Учебник (RU) | Статус комментариев |
 |---|---|---|---|
 | [`neo/idlib`](neo/idlib) | «Стандартная библиотека»: строки, массивы, математика, геометрия, хеши | [`idlib.md`](docs/ru/modules/idlib.md) | 7 контейнеров (`Stack`, `Queue`, `BinSearch`, `PlaneSet`, `StrPool`, `StrList`, `HashTable`) |
-| [`neo/framework`](neo/framework) | Каркас движка: запуск, консоль, команды, cvars, файлы, сессии, ввод | [`framework.md`](docs/ru/modules/framework.md) | 9 файлов (`KeyInput.h`, `UsercmdGen.h`, `CmdSystem.h`, `BuildDefines.h`, `BuildVersion.h`, `Console.h`, `EventLoop.h`, `Compressor.h`, `Common.h`) |
-| [`neo/cm`](neo/cm) | Модели столкновений: «врежется ли объект в стену и где» | [`cm.md`](docs/ru/modules/cm.md) | 5 из 10 файлов (`CollisionModel.h`, `CollisionModel_local.h`, `CollisionModel_contacts.cpp`, `CollisionModel_trace.cpp`, `CollisionModel_debug.cpp`) |
-| [`neo/game`](neo/game) | Правила игры: игрок, монстры, оружие, двери, физика, скрипты, сохранения | [`game.md`](docs/ru/modules/game.md) | 11 файлов физики (`Force*`, `Force_Field`, `Physics.cpp`) |
+| [`neo/framework`](neo/framework) | Каркас движка: запуск, консоль, команды, cvars, файлы, сессии, ввод | [`framework.md`](docs/ru/modules/framework.md) | 21 файл: 9 из партии 1 + 12 из партии 2 (`CVarSystem`, `CmdSystem.cpp`, `DeclEntityDef`, `DemoFile`, `EventLoop.cpp`, `Session.h`, `Console.cpp`, `KeyInput.cpp`, `UsercmdGen.cpp`) |
+| [`neo/cm`](neo/cm) | Модели столкновений: «врежется ли объект в стену и где» | [`cm.md`](docs/ru/modules/cm.md) | 7 из 10 файлов: 5 из партии 1 + `CollisionModel_contents.cpp`, `CollisionModel_files.cpp` |
+| [`neo/game`](neo/game) | Правила игры: игрок, монстры, оружие, двери, физика, скрипты, сохранения | [`game.md`](docs/ru/modules/game.md) | 13 файлов: 11 физики (`Force*`, `Force_Field`, `Physics.cpp`) + `WorldSpawn.h/.cpp` |
 | [`neo/d3xp`](neo/d3xp) | Дополнение Resurrection of Evil (отдельная DLL) | [`d3xp.md`](docs/ru/modules/d3xp.md) | запланировано |
 | [`neo/renderer`](neo/renderer) | Графика: OpenGL, материалы, текстуры, модели, свет и тени | [`renderer.md`](docs/ru/modules/renderer.md) | запланировано |
 | [`neo/sound`](neo/sound) | Звук: микширование, WAV/OGG, 3D-звук | [`sound.md`](docs/ru/modules/sound.md) | запланировано |
@@ -96,9 +97,10 @@ The work proceeds incrementally in batches: more files are annotated, the guides
 1. **[`docs/en/README.md`](docs/en/README.md)** — table of contents of the English documentation edition.
 2. **[`docs/en/modules/overview.md`](docs/en/modules/overview.md)** — the big picture: how Doom 3 fits together.
 3. **[`docs/en/modules/for-beginners.md`](docs/en/modules/for-beginners.md)** — new to C++? Classes, pointers, `idVec3`, `Think` and other scary words.
-4. Open the guide for the module you need from the table below.
-5. To see the comment style right away, open [`neo/TypeInfo/TypeInfoGen.h`](neo/TypeInfo/TypeInfoGen.h) or [`neo/game/physics/Force.h`](neo/game/physics/Force.h) — they already carry `[EN]`/`[RU]` comments.
-6. What is done and what comes in the next batches: [`docs/PROGRESS.md`](docs/PROGRESS.md).
+4. Want to start changing the game — work through the **[modding tutorials](docs/tutorials/en/README.md)**: five step-by-step lessons (data and `.pk4`, `entityDef`, scripts, cvars and commands, your first C++ change). Russian edition: [`docs/tutorials/ru/README.md`](docs/tutorials/ru/README.md).
+5. Open the guide for the module you need from the table below.
+6. To see the comment style right away, open [`neo/TypeInfo/TypeInfoGen.h`](neo/TypeInfo/TypeInfoGen.h) or [`neo/game/physics/Force.h`](neo/game/physics/Force.h) — they already carry `[EN]`/`[RU]` comments.
+7. What is done and what comes in the next batches: [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 The Russian edition starts at [`docs/ru/README.md`](docs/ru/README.md); the comments in the source code are shared by both editions.
 
@@ -107,9 +109,9 @@ The Russian edition starts at [`docs/ru/README.md`](docs/ru/README.md); the comm
 | Module | In plain words | Guide (EN) | Annotation status |
 |---|---|---|---|
 | [`neo/idlib`](neo/idlib) | id Software's foundation library: strings, arrays, math, geometry, hashing | [`idlib.md`](docs/en/modules/idlib.md) | 7 containers (`Stack`, `Queue`, `BinSearch`, `PlaneSet`, `StrPool`, `StrList`, `HashTable`) |
-| [`neo/framework`](neo/framework) | Engine shell: startup, console, commands, cvars, files, sessions, input | [`framework.md`](docs/en/modules/framework.md) | 9 files (`KeyInput.h`, `UsercmdGen.h`, `CmdSystem.h`, `BuildDefines.h`, `BuildVersion.h`, `Console.h`, `EventLoop.h`, `Compressor.h`, `Common.h`) |
-| [`neo/cm`](neo/cm) | Collision models: "will the object hit a wall, and where?" | [`cm.md`](docs/en/modules/cm.md) | 5 of 10 files (`CollisionModel.h`, `CollisionModel_local.h`, `CollisionModel_contacts.cpp`, `CollisionModel_trace.cpp`, `CollisionModel_debug.cpp`) |
-| [`neo/game`](neo/game) | Game rules: the player, monsters, weapons, doors, physics, scripting, saves | [`game.md`](docs/en/modules/game.md) | 11 physics files (`Force*`, `Force_Field`, `Physics.cpp`) |
+| [`neo/framework`](neo/framework) | Engine shell: startup, console, commands, cvars, files, sessions, input | [`framework.md`](docs/en/modules/framework.md) | 21 files: 9 from batch 1 + 12 from batch 2 (`CVarSystem`, `CmdSystem.cpp`, `DeclEntityDef`, `DemoFile`, `EventLoop.cpp`, `Session.h`, `Console.cpp`, `KeyInput.cpp`, `UsercmdGen.cpp`) |
+| [`neo/cm`](neo/cm) | Collision models: "will the object hit a wall, and where?" | [`cm.md`](docs/en/modules/cm.md) | 7 of 10 files: 5 from batch 1 + `CollisionModel_contents.cpp`, `CollisionModel_files.cpp` |
+| [`neo/game`](neo/game) | Game rules: the player, monsters, weapons, doors, physics, scripting, saves | [`game.md`](docs/en/modules/game.md) | 13 files: 11 physics files (`Force*`, `Force_Field`, `Physics.cpp`) + `WorldSpawn.h/.cpp` |
 | [`neo/d3xp`](neo/d3xp) | Resurrection of Evil expansion (separate game DLL) | [`d3xp.md`](docs/en/modules/d3xp.md) | planned |
 | [`neo/renderer`](neo/renderer) | Graphics: OpenGL, materials, textures, models, lights and shadows | [`renderer.md`](docs/en/modules/renderer.md) | planned |
 | [`neo/sound`](neo/sound) | Audio: mixing, WAV/OGG, 3D sound | [`sound.md`](docs/en/modules/sound.md) | planned |

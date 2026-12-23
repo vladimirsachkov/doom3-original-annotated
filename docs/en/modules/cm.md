@@ -40,5 +40,7 @@
 - `neo/cm/CollisionModel_contacts.cpp`
 - `neo/cm/CollisionModel_trace.cpp`
 - `neo/cm/CollisionModel_debug.cpp`
+- `neo/cm/CollisionModel_contents.cpp` — contents tests (air/solid/water): point, edges, vertices, polygons and the trace model against brushes and polygons (batch 2)
+- `neo/cm/CollisionModel_files.cpp` — reading and writing `.cm` collision-model files, caching and memory accounting (batch 2)
 
-The remaining five files (`load`, `contents`, `translate`, `rotate`, `files`) are coming in the next batches.
+The remaining three files (`load`, `translate`, `rotate`) are coming in the next batches.

@@ -40,5 +40,7 @@
 - `neo/cm/CollisionModel_contacts.cpp`
 - `neo/cm/CollisionModel_trace.cpp`
 - `neo/cm/CollisionModel_debug.cpp`
+- `neo/cm/CollisionModel_contents.cpp` — проверка содержимого (воздух/твердь/вода): точка, рёбра, вершины, полигоны и модель трассировки против брашей и полигонов (партия 2)
+- `neo/cm/CollisionModel_files.cpp` — чтение и запись `.cm`-файлов моделей столкновений, кэширование и подсчёт памяти (партия 2)
 
-Остальные пять файлов (`load`, `contents`, `translate`, `rotate`, `files`) — в следующих партиях.
+Остальные три файла (`load`, `translate`, `rotate`) — в следующих партиях.

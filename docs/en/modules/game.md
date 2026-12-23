@@ -52,5 +52,6 @@ After building, this module turns into `gamex86.dll`, which the engine (`DOOM3.e
 - `neo/game/physics/Force_Spring.h` / `.cpp`
 - `neo/game/physics/Force_Field.h` / `.cpp`
 - `neo/game/physics/Physics.cpp`
+- `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — the "world" entity: map gravity, `no_stamina`, starting the map script and `call*` functions (batch 2)
 
-The rest of the module's files are planned to be commented in the following batches.
+The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts, etc.) are planned for the following batches.
