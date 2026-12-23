@@ -461,14 +461,14 @@ idPhysics_Static::Evaluate
 */
 /*
 ====================
-[EN] Evaluate: called once per physics frame. A static object does not simulate anything: without a master it immediately returns false. With a master it copies the master's current world pose, recomputes this object's world origin/axis from the stored master-local pose, relinks the clip model and reports whether the world pose actually changed.
+[EN] Evaluate: called by the physics update for this object. A static object does not simulate anything: without a master it immediately returns false. With a master it copies the master's current world pose, recomputes this object's world origin/axis from the stored master-local pose, relinks the clip model and reports whether the world pose actually changed.
      @param timeStepMSec [EN] duration of the physics step in milliseconds; unused because nothing is integrated.
                               [RU] длительность физического шага в миллисекундах; не используется, так как ничего не интегрируется.
      @param endTimeMSec [EN] current game time in milliseconds; unused.
                              [RU] текущее игровое время в миллисекундах; не используется.
      @return [EN] true if the object has a master and its world origin or axis changed during this call; false otherwise.
                   [RU] true, если у объекта есть мастер и его мировые origin или axis изменились за вызов; иначе false.
-[RU] Evaluate: вызывается раз за физический кадр. Статический объект ничего не симулирует: без мастера сразу возвращает false. С мастером берёт текущее мировое положение мастера, пересчитывает мировые origin/axis объекта из сохранённого локального положения, перепривязывает клип-модель и сообщает, изменилось ли мировое положение на самом деле.
+[RU] Evaluate: вызывается при обновлении физики этого объекта. Статический объект ничего не симулирует: без мастера сразу возвращает false. С мастером берёт текущее мировое положение мастера, пересчитывает мировые origin/axis объекта из сохранённого локального положения, перепривязывает клип-модель и сообщает, изменилось ли мировое положение на самом деле.
 ====================
 */
 bool idPhysics_Static::Evaluate( int timeStepMSec, int endTimeMSec ) {

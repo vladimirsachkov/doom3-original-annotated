@@ -322,10 +322,10 @@ private:
 // [RU] Классический путь толкания (используется по умолчанию, так как NEW_PUSH не определён): вспомогательные методы проверки и попытки толкания реализованы в Push.cpp.
 /*
 ====================
-[EN] Clips a rotation of `clipModel` (the collision shape belonging to `ent`) against the world while temporarily disabling `skip`, so the pusher entity does not collide with itself. Fills `trace` with the resulting fraction, end position and blocking contact.
+[EN] Clips a rotation of the entity `ent` (using `clipModel` as the collision filter: NULL = test against the whole world, non-NULL = test only against this specific clip model) while temporarily disabling `skip`, so the pusher entity does not collide with itself. Fills `trace` with the resulting fraction, end position and blocking contact.
 @param trace [EN] output trace [RU] выходная трасса
-@param ent [EN] entity that owns clipModel (and provides the physics world state) [RU] сущность-владелец clipModel (и её физическое состояние)
-@param clipModel [EN] collision model to rotate [RU] вращаемая клип-модель
+@param ent [EN] entity that owns the physics and the tested clip model [RU] сущность-владелец физики и проверяемой клип-модели
+@param clipModel [EN] if non-NULL, clip only against this specific collision model; if NULL, clip against the whole world (the entity itself is skipped) [RU] если не NULL — проверять столкновения только с этой конкретной клип-моделью; если NULL — со всем миром (сама сущность пропускается)
 @param skip [EN] clip model temporarily disabled during the test (usually the pusher's own model), may be NULL [RU] клип-модель, временно отключаемая на время проверки (обычно модель толкающего), может быть NULL
 @param rotation [EN] rotation to apply, axis + angle in degrees [RU] применяемый поворот: ось и угол в градусах
 ====================
@@ -334,10 +334,10 @@ private:
 										idClipModel *skip, const idRotation &rotation );
 /*
 ====================
-[EN] Clips a translation of `clipModel` (the collision shape belonging to `ent`) against the world while temporarily disabling `skip`, so the pusher entity does not collide with itself. Fills `trace` with the resulting fraction, end position and blocking contact.
+[EN] Clips a translation of the entity `ent` (using `clipModel` as the collision filter: NULL = test against the whole world, non-NULL = test only against this specific clip model) while temporarily disabling `skip`, so the pusher entity does not collide with itself. Fills `trace` with the resulting fraction, end position and blocking contact.
 @param trace [EN] output trace [RU] выходная трасса
-@param ent [EN] entity that owns clipModel (and provides the physics world state) [RU] сущность-владелец clipModel (и её физическое состояние)
-@param clipModel [EN] collision model to translate [RU] перемещаемая клип-модель
+@param ent [EN] entity that owns the physics and the tested clip model [RU] сущность-владелец физики и проверяемой клип-модели
+@param clipModel [EN] if non-NULL, clip only against this specific collision model; if NULL, clip against the whole world (the entity itself is skipped) [RU] если не NULL — проверять столкновения только с этой конкретной клип-моделью; если NULL — со всем миром (сама сущность пропускается)
 @param skip [EN] clip model temporarily disabled during the test (usually the pusher's own model), may be NULL [RU] клип-модель, временно отключаемая на время проверки (обычно модель толкающего), может быть NULL
 @param translation [EN] translation vector in world units [RU] вектор перемещения в мировых юнитах
 ====================

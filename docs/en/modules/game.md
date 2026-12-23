@@ -57,6 +57,11 @@ After building, this module turns into `gamex86.dll`, which the engine (`DOOM3.e
 - `neo/game/physics/Physics_Monster.h/.cpp` — monster physics: `MM_*` states, walking and falling, floor and too-steep-slope checks (batch 4)
 - `neo/game/physics/Physics_Static.h/.cpp`, `Physics_StaticMulti.h/.cpp` — static clip models (single and multiple): contents/mask, contacts, save/restore (batch 4)
 - `neo/game/physics/Push.h` — the `idPush` interface: `PUSHFL_*` flags, pushing entities while moving, saving and restoring their positions (batch 4)
+- `neo/game/physics/Physics_Parametric.h/.cpp` — parametric physics: extrapolation, interpolation and spline for origin/angles, master attachment, pushing, snapshots (batch 5)
+- `neo/game/physics/Physics_RigidBody.h/.cpp` — rigid body: mass, inertia tensor, forces and impulses, contacts, ODE-like simulation, saving and snapshots (batch 5)
+- `neo/game/physics/Clip.h/.cpp` — wrapper around `cm`: `idClip`/`idClipModel`, tracing, contacts, contents/masks, trace- and render-model cache (batch 5)
+- `neo/game/physics/Push.cpp` — `idPush` implementation: classic pushing and the experimental `NEW_PUSH` branch (batch 5)
+- `neo/game/physics/Physics_Player.h/.cpp` — player physics: `PM_*` modes, sliding, stairs, ducking, jumps, water, ladders, noclip (batch 5)
 - `neo/game/WorldSpawn.h`, `neo/game/WorldSpawn.cpp` — the "world" entity: map gravity, `no_stamina`, starting the map script and `call*` functions (batch 2)
 
-The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts, plus physics files `Physics_Parametric`, `Physics_RigidBody`, `Physics_Player`, `Clip`, `Physics_AF`, `Push.cpp`) are planned for the following batches.
+The rest of the module's files (`Game_local`, `Player`, `Entity`, `AI`, weapons, triggers, scripts, plus physics `Physics_AF.h/.cpp`) are planned for the following batches.
