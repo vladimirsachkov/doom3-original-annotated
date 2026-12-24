@@ -417,6 +417,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в сорок восьмой партии: **1 файл**. Всего: **196 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 102 из 135 файлов.
 
+## Сорок девятая партия / Batch 49 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game` | `Misc.h` | вспомогательные сущности карты: `idSpawnableEntity`, точки спавна/телепорта `idPlayerStart`, `idActivator`, `idPathCorner`, разрушаемый `idDamagable`, `idExplodable`, физические `idSpring`/`idForceField`, анимированный AF-объект `idAnimated` (анимации, ragdoll, запуск снарядов), `idStaticEntity`/`idFuncEmitter`/`idFuncSmoke`/`idFuncSplat`, `idTextEntity`, локации/вакуум (`idLocationEntity`, разделители, `idVacuumEntity`), `idBeam`, `idLiquid` (заглушка), `idShaking`, `idEarthQuake`, переключатели порталов/AAS (`idFuncPortal`, `idFuncAASPortal`, `idFuncAASObstacle`), `idFuncRadioChatter`, `idPhantomObjects` |
+
+Итого в сорок девятой партии: **1 файл**. Всего: **197 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 103 из 135 файлов.
+
 
 
 
