@@ -449,6 +449,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в пятьдесят второй партии: **1 файл**. Всего: **200 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 104 из 135 файлов.
 
+## Пятьдесят третья партия / Batch 53 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game` | `gamesys/Class.cpp` | система типов и событий Doom 3: дескрипторы `idTypeInfo`, иерархия классов, регистрация `CLASS_DECLARATION`/`ABSTRACT_DECLARATION`, таблицы обработчиков событий, `CallSpawn`, `PostEventMS`/`PostEventSec`, немедленный `ProcessEvent`, диспетчеризация по аргументам, `operator new/delete` с учётом памяти и удаление через `EV_Remove`/`EV_SafeRemove` |
+
+Итого в пятьдесят третьей партии: **1 файл**. Всего: **201 файл исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 105 из 135 файлов.
+
 
 
 
