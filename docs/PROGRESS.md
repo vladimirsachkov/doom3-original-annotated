@@ -529,6 +529,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в шестьдесят второй партии: **1 файл**. Всего: **210 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 112 из 135 файлов.
 
+## Шестьдесят третья партия / Batch 63 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game/ai` | `AI_pathing.cpp` | навигация ИИ: 2D-обход динамических препятствий (сбор `GetObstacles`, проекция OBB и стен AAS, `GetPointOutsideObstacles`, `GetFirstBlockingObstacle`, дерево путей `BuildPathTree`/`PrunePathTree`, оптимизация `OptimizePath`/`FindOptimalPath`, `idAI::FindPathAroundObstacles`, `FreeObstacleAvoidanceNodes`), предсказание движения (`PathTrace`, `PredictPath` с AAS, шагами, скольжением и гравитацией) и баллистические траектории (`Ballistics`, `HeightForTrajectory`, `TestTrajectory`, `PredictTrajectory`) |
+
+Итого в шестьдесят третьей партии: **1 файл**. Всего: **211 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 113 из 135 файлов.
+
 
 
 
