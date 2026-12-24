@@ -497,6 +497,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в пятьдесят восьмой партии: **1 файл**. Всего: **206 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 109 из 135 файлов.
 
+## Пятьдесят девятая партия / Batch 59 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game` | `BrittleFracture.cpp` | разрушаемая B-rep геометрия `idBrittleFracture`: нарезка стены на осколки (`Fracture_r`, `CreateFractures`), связывание соседей (`FindNeighbours`), динамическая пересборка сетки и декалей (`UpdateRenderEntity`, `Present`), симуляция/затухание обломков (`Think`), импульсы и силы, `Shatter`/`DropShard`/`DropFloatingIslands`, сохранение/восстановление и сетевые события `EVENT_PROJECT_DECAL`/`EVENT_SHATTER` |
+
+Итого в пятьдесят девятой партии: **1 файл**. Всего: **207 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 110 из 135 файлов.
+
 
 
 
