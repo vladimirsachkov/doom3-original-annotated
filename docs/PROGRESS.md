@@ -513,6 +513,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в шестидесятой партии: **1 файл**. Всего: **208 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/ui` прокомментирован на 42 из 44 файлов.
 
+## Шестьдесят первая партия / Batch 61 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game/ai` | `AAS_routing.cpp` | маршрутизация ИИ AAS: кэши маршрутов `idRoutingCache` (области/порталы, LRU-вытеснение при лимите 2 МиБ), предрасчёт времён прохода (`AreaTravelTime`, `CalculateAreaTravelTimes`), построение кэшей (`UpdateAreaRoutingCache`, `UpdatePortalRoutingCache`, `GetAreaRoutingCache`, `GetPortalRoutingCache`), запросы маршрута (`RouteToGoalArea`, `TravelTimeToGoalArea`), поиск ближайшей цели `FindNearestGoal` с callback и препятствиями, отключение/включение областей и порталов, динамические препятствия (`AddObstacle`/`RemoveObstacle`/`RemoveAllObstacles`) |
+
+Итого в шестьдесят первой партии: **1 файл**. Всего: **209 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 111 из 135 файлов.
+
 
 
 
