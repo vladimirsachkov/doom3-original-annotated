@@ -521,6 +521,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в шестьдесят первой партии: **1 файл**. Всего: **209 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 111 из 135 файлов.
 
+## Шестьдесят вторая партия / Batch 62 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/game` | `Item.cpp` | подбираемые/используемые предметы: `idItem` (триггер подбора, `GiveToPlayer`/`Pickup`, звук, активация целей, респаун/удаление, вращение/покачивание, оболочка подсветки, сетевые события), `idItemPowerup` (временный усилитель), `idObjective` (задача HUD, скриншот камеры, включение `idObjectiveComplete`), `idVideoCDItem`/`idPDAItem`, `idMoveableItem`/`idMoveablePDAItem` (твёрдое тело, отдельный триггер, дымовой след, gib, `DropItem`/`DropItems`), `idItemRemover` и `idObjectiveComplete` |
+
+Итого в шестьдесят второй партии: **1 файл**. Всего: **210 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 112 из 135 файлов.
+
 
 
 
