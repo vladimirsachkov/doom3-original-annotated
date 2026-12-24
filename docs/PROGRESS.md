@@ -425,6 +425,14 @@ Updated after the second annotation batch, the split of the documentation into R
 
 Итого в сорок девятой партии: **1 файл**. Всего: **197 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/game` прокомментирован на 103 из 135 файлов.
 
+## Пятидесятая партия / Batch 50 (done)
+
+| Модуль / Module | Прокомментированные файлы / Annotated files | Что это простыми словами |
+|---|---|---|
+| `neo/ui` | `Winvar.h` | переменные окон GUI (`idWinVar`) и их типы: `idWinBool`, `idWinStr`, `idWinInt`, `idWinFloat`, `idWinRectangle`, `idWinVec2`, `idWinVec3`, `idWinVec4`, `idWinBackground` (строка + материал), `idMultiWinVar`; привязка к словарю состояния (`gui::`), косвенные имена `*`, `Set`/`Update`/`c_str`/`x()`, сериализация в сохранения |
+
+Итого в пятидесятой партии: **1 файл**. Всего: **198 файлов исходников/заголовков** с двуязычными комментариями RU/EN. Модуль `neo/ui` прокомментирован на 39 из 44 файлов.
+
 
 
 
